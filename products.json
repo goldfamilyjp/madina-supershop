@@ -397,6 +397,15 @@
       "active": true
     }
   ],
-  "coupons": [],
+  "coupons": [
+    {
+      "code": "MADINA500",
+      "kind": "yen",
+      "value": 500,
+      "min": 5000,
+      "expiry": "2026-12-31",
+      "active": true
+    }
+  ],
   "taxRate": 8
 }
