@@ -9,6 +9,14 @@
           "date": "2026-11-22",
           "matures": "2026-12-22",
           "note": "Order ¥2,000"
+        },
+        {
+          "type": "earn",
+          "points": 400,
+          "date": "2026-11-30",
+          "matures": "2026-12-30",
+          "billNo": "A4444",
+          "note": "Bill ¥20,000 · Bill No. A4444"
         }
       ]
     }
