@@ -128,8 +128,14 @@ header .tagline{font-size:.82rem; color:#eaf5ec; margin-top:6px; font-weight:700
    customer touches / hovers the row. */
 #popShow{margin:2px 0 14px;}
 .ss-title{font-size:1.15rem; font-weight:800; color:var(--green); margin:4px 0 8px;}
-.ss-box{position:relative; overflow:hidden;}
-.ss-track{display:flex; gap:12px; width:max-content; will-change:transform;}
+/* The marquee sits inside a shop-WINDOW frame (Ali, 2026-12-01): a thick
+   deep-green frame with a gold pinstripe, so the products read as goods
+   seen through a display window. The glass layer (::after) adds the
+   soft edge depth of a recessed window plus a faint diagonal sheen —
+   pointer-events:none, so taps pass straight through to the tiles. */
+.ss-box{position:relative; overflow:hidden; background:#fff; border:5px solid var(--green); border-radius:18px; box-shadow:0 0 0 2px var(--gold), 0 12px 26px rgba(7,48,31,.22);}
+.ss-box::after{content:""; position:absolute; inset:0; z-index:5; pointer-events:none; border-radius:12px; background:linear-gradient(90deg, rgba(7,48,31,.20), rgba(7,48,31,0) 7%, rgba(7,48,31,0) 93%, rgba(7,48,31,.20)), linear-gradient(180deg, rgba(7,48,31,.16), rgba(7,48,31,0) 14%, rgba(7,48,31,0) 86%, rgba(7,48,31,.16)), linear-gradient(115deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.05) 26%, rgba(255,255,255,0) 44%, rgba(255,255,255,.10) 76%, rgba(255,255,255,0) 92%);}
+.ss-track{display:flex; gap:12px; width:max-content; will-change:transform; padding:10px 0;}
 .ss-slide{display:flex; gap:14px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; flex:0 0 auto; width:min(330px,84vw);}
 .ss-photo{flex:0 0 38%; max-width:230px; aspect-ratio:3/4; border-radius:10px; overflow:hidden; position:relative; background:#fff; cursor:pointer; touch-action:pan-y;}
 .ss-photo .ph-badge{position:absolute; right:8px; bottom:8px; background:rgba(7,48,31,.85); color:#fff; font-size:.78rem; font-weight:700; border-radius:999px; padding:2px 9px; pointer-events:none;}
