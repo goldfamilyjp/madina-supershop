@@ -218,6 +218,7 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
     <button type="button" class="tab-btn" data-tab-btn="products">📦 Products</button>
     <button type="button" class="tab-btn" data-tab-btn="orders">🧾 Orders</button>
     <button type="button" class="tab-btn" data-tab-btn="customers">👥 Customers</button>
+    <button type="button" class="tab-btn" data-tab-btn="quickpoints">⚡ Quick Points</button>
     <button type="button" class="tab-btn" data-tab-btn="points">🪙 Points</button>
     <button type="button" class="tab-btn" data-tab-btn="sales">📊 Sales</button>
     <button type="button" class="tab-btn" data-tab-btn="news">📢 News</button>
@@ -361,15 +362,13 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
   </section>
   </div><!-- /tabpage templates -->
 
-  <div data-tabpage="points" hidden>
-  <!-- ===== Points ===== -->
-  <section class="panel" id="pointsPanel">
-    <h2>Points</h2>
-    <div class="help-box">🪙 <strong>How points work:</strong> customers earn points worth <strong>2% of each order</strong> (1 pt = ¥1).<br>
-    Points from an order can be used <strong>1 month later</strong>. Points you add by hand can be used <strong>right away</strong>.<br>
-    Type the customer's phone number below and tap <strong>Find customer</strong> — their points, history, and the add / use buttons are all in that one card.</div>
-    <p class="hint">Add / use points only <strong>after</strong> the order and payment are confirmed on WhatsApp. Phone numbers are stored only as hashes — the raw number is never saved.</p>
-
+  <div data-tabpage="quickpoints" hidden>
+  <!-- ===== Quick point entry (shop counter) ===== -->
+  <section class="panel" id="fastPanel">
+    <h2>⚡ Quick Points</h2>
+    <div class="help-box">🪙 <strong>Shop counter — 3 boxes, one press:</strong> customer phone number, bill amount, bill number → <strong>＋ Add points</strong>.<br>
+    Points are worth <strong>2% of the bill</strong> (1 pt = ¥1) and can be used <strong>1 month later</strong>. All 3 boxes are required, and the same bill number can only earn points once.<br>
+    For a customer's full history or point fixes, use the <strong>🪙 Points</strong> tab.</div>
     <div class="cust-card" id="fastPointCard">
       <h3>⚡ Quick point entry — shop counter</h3>
       <label for="qPhone">1) Customer phone number</label>
@@ -382,6 +381,17 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
       <button type="button" class="big-btn gold" id="qAddBtn">＋ Add points</button>
       <div class="msg" id="fastMsg"></div>
     </div>
+  </section>
+  </div><!-- /tabpage quickpoints -->
+
+  <div data-tabpage="points" hidden>
+  <!-- ===== Points ===== -->
+  <section class="panel" id="pointsPanel">
+    <h2>Points</h2>
+    <div class="help-box">🪙 <strong>How points work:</strong> customers earn points worth <strong>2% of each order</strong> (1 pt = ¥1).<br>
+    Points from an order can be used <strong>1 month later</strong>. Points you add by hand can be used <strong>right away</strong>.<br>
+    Type the customer's phone number below and tap <strong>Find customer</strong> — their points, history, and the add / use buttons are all in that one card.</div>
+    <p class="hint">Add / use points only <strong>after</strong> the order and payment are confirmed on WhatsApp. Phone numbers are stored only as hashes — the raw number is never saved.</p>
 
     <div class="cust-card" id="ptCard">
       <h3>Find a customer</h3>
@@ -2448,7 +2458,7 @@ function openFirstCustMatch(){
 }
 
 /* ---------- tabs: one section at a time ---------- */
-var ADMIN_TABS = ["products", "orders", "customers", "points", "sales", "news", "coupons", "templates", "setup"];
+var ADMIN_TABS = ["products", "orders", "customers", "quickpoints", "points", "sales", "news", "coupons", "templates", "setup"];
 var TAB_KEY = "madina_admin_tab";
 var currentTab = "products";
 function showTab(name){
