@@ -151,6 +151,7 @@ code{background:#eef3ee; padding:1px 6px; border-radius:6px; font-size:.9em;}
 .pt-what.cancelled{background:#e8e8e8; color:#777; border:1px solid #c9c9c9;}
 .pt-table tr.cancelled td{color:#9aa79c;}
 .pt-table .mini{border:none; border-radius:8px; padding:8px 12px; font-size:.85rem; font-weight:700; cursor:pointer; min-height:40px;}
+.qpreview{border:2px dashed var(--green); border-radius:10px; padding:10px 12px; margin-top:10px; background:#f2f7f3; font-weight:700; color:var(--green-dark);}
 .pt-cancel-btn{display:block; margin-top:6px;}
 .mini.undo{background:#fff; color:var(--green-dark); border:2px solid var(--green); border-radius:8px; padding:8px 14px; font-size:.9rem; font-weight:800; cursor:pointer; min-height:40px; margin-left:8px;}
 .mini.undo:disabled{opacity:.5; cursor:default;}
@@ -368,6 +369,19 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
     Points from an order can be used <strong>1 month later</strong>. Points you add by hand can be used <strong>right away</strong>.<br>
     Type the customer's phone number below and tap <strong>Find customer</strong> — their points, history, and the add / use buttons are all in that one card.</div>
     <p class="hint">Add / use points only <strong>after</strong> the order and payment are confirmed on WhatsApp. Phone numbers are stored only as hashes — the raw number is never saved.</p>
+
+    <div class="cust-card" id="fastPointCard">
+      <h3>⚡ Quick point entry — shop counter</h3>
+      <label for="qPhone">1) Customer phone number</label>
+      <input type="tel" id="qPhone" class="phone-input" placeholder="e.g. 09012345678" autocomplete="off">
+      <label for="qAmount">2) Bill amount ¥ (yen)</label>
+      <input type="number" id="qAmount" min="0" step="1" inputmode="numeric" placeholder="e.g. 7580">
+      <label for="qBillNo">3) Bill / receipt No.</label>
+      <input type="text" id="qBillNo" inputmode="text" autocomplete="off" placeholder="e.g. 1234">
+      <div class="qpreview" id="qPreview">Preview: type the 3 boxes above — points are added at 2%.</div>
+      <button type="button" class="big-btn gold" id="qAddBtn">＋ Add points</button>
+      <div class="msg" id="fastMsg"></div>
+    </div>
 
     <div class="cust-card" id="ptCard">
       <h3>Find a customer</h3>
@@ -3033,11 +3047,11 @@ function addPoints(){
   if (!$("ptPhone").value.trim()){ showMsg($("pointsMsg"), "Please enter the customer's phone number.", "err"); return; }
   if (!amount || isNaN(amount) || amount <= 0){ showMsg($("pointsMsg"), "Please enter the bill amount.", "err"); return; }
   if (!billNo){ showMsg($("pointsMsg"), "Please enter the bill / receipt number — points for a bill cannot be added without it.", "err"); return; }
-  var dup = billNoTaken(billNo);
-  if (dup){ showMsg($("pointsMsg"), "Bill No. " + billNo + " already has points (added on " + (dup.date || "") + "). One bill can only earn points once — if that entry was wrong, cancel it in the history first.", "err"); return; }
   var pts = Math.floor(amount * 0.02);
   if (pts <= 0){ showMsg($("pointsMsg"), "Less than 1 point — bills of ¥50+ earn points.", "err"); return; }
   withCustomer(function(hash, digits){
+    var dup = billNoTaken(billNo);
+    if (dup){ showMsg($("pointsMsg"), "Bill No. " + billNo + " already has points (added on " + (dup.date || "") + "). One bill can only earn points once — if that entry was wrong, cancel it in the history first.", "err"); return; }
     var rec = findCustomer(hash);
     if (!rec){ rec = { hash: hash, entries: [] }; pointsData.customers.push(rec); }
     var t = todayStr();
@@ -3073,6 +3087,56 @@ function usePoints(){
     });
   });
 }
+/* Quick point entry (owner 2026-11-30): the shop-counter shortcut —
+   phone + bill amount + bill number, a live preview, one Add press.
+   Same ledger, same 2% earn, same bill-number guard as addPoints. */
+function quickPreview(){
+  var digits = normalizePhone($("qPhone").value);
+  var amount = Number($("qAmount").value);
+  var billNo = $("qBillNo").value.trim();
+  var el = $("qPreview");
+  if (!digits && !amount && !billNo){ el.textContent = "Preview: type the 3 boxes above — points are added at 2%."; return; }
+  var pts = amount > 0 ? Math.floor(amount * 0.02) : 0;
+  el.textContent = "Preview: " + (digits ? fmtPhone(digits) : "—")
+    + " · Bill ¥" + (amount ? Math.round(amount).toLocaleString("en-US") : "0")
+    + " · Bill No. " + (billNo || "—")
+    + " → +" + pts + " pt (usable from " + addOneMonth(todayStr()) + ")";
+}
+["qPhone", "qAmount", "qBillNo"].forEach(function(id){ $(id).addEventListener("input", quickPreview); });
+function quickAddPoints(){
+  var digits = normalizePhone($("qPhone").value);
+  var amount = Number($("qAmount").value);
+  var billNo = $("qBillNo").value.trim();
+  if (!digits){ showMsg($("fastMsg"), "Please enter the customer's phone number.", "err"); return; }
+  if (!amount || isNaN(amount) || amount <= 0){ showMsg($("fastMsg"), "Please enter the bill amount.", "err"); return; }
+  if (!billNo){ showMsg($("fastMsg"), "Please enter the bill / receipt number — points for a bill cannot be added without it.", "err"); return; }
+  var pts = Math.floor(amount * 0.02);
+  if (pts <= 0){ showMsg($("fastMsg"), "Less than 1 point — bills of ¥50+ earn points.", "err"); return; }
+  hideMsg($("fastMsg"));
+  var ready = pointsLoaded ? Promise.resolve(true) : loadPoints();
+  ready.then(function(ok){
+    if (!ok) return;
+    var dup = billNoTaken(billNo);
+    if (dup){ showMsg($("fastMsg"), "Bill No. " + billNo + " already has points (added on " + (dup.date || "") + "). One bill can only earn points once — if that entry was wrong, cancel it in the history first.", "err"); return; }
+    return sha256Hex(digits).then(function(hash){
+      var rec = findCustomer(hash);
+      if (!rec){ rec = { hash: hash, entries: [] }; pointsData.customers.push(rec); }
+      var t = todayStr();
+      rec.entries.push({ type: "earn", points: pts, date: t, matures: addOneMonth(t), billNo: billNo, note: "Bill ¥" + Math.round(amount).toLocaleString("en-US") + " · Bill No. " + billNo });
+      var idx = rec.entries.length - 1;
+      savePoints().then(function(saved){
+        if (!saved) return; /* savePoints already showed the error */
+        $("qAmount").value = ""; $("qBillNo").value = ""; quickPreview();
+        $("ptPhone").value = $("qPhone").value;
+        renderPointsResult(rec, digits);
+        showUndoBanner($("fastMsg"),
+          "✅ " + pts + " pt added to " + fmtPhone(digits) + " for Bill No. " + billNo + " — new balance: Available " + pointBalances(rec).available + " pt (usable from " + addOneMonth(t) + ").",
+          function(){ undoLastAdd(rec, idx, $("fastMsg"), function(){ renderPointsResult(rec, digits); }); });
+      });
+    });
+  }).catch(function(err){ showMsg($("fastMsg"), "Error (" + err.message + ")", "err"); });
+}
+$("qAddBtn").addEventListener("click", quickAddPoints);
 $("ptLookupBtn").addEventListener("click", lookupPoints);
 $("ptAddBtn").addEventListener("click", addPoints);
 $("ptUseBtn").addEventListener("click", usePoints);
