@@ -390,11 +390,13 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
     </div>
 
     <details class="more" id="ptEarnSection">
-      <summary>Give 2% points for an order (when a customer pays)</summary>
-      <label for="ptAmount">Order amount ¥ (yen) — adds 2% as points</label>
+      <summary>Give 2% points for a bill (shop / restaurant / online order)</summary>
+      <label for="ptAmount">Bill amount ¥ (yen) — adds 2% as points</label>
       <input type="number" id="ptAmount" min="0" step="1" inputmode="numeric" placeholder="e.g. 7580">
+      <label for="ptBillNo">Bill / receipt No. — REQUIRED (printed on the bill)</label>
+      <input type="text" id="ptBillNo" inputmode="text" autocomplete="off" placeholder="e.g. 1234">
       <button type="button" class="big-btn" id="ptAddBtn">Add points (2%)</button>
-      <p class="hint">Uses the phone number in the card above. These points become usable <strong>1 month later</strong>. They are saved straight away — no extra Save press needed.</p>
+      <p class="hint">Uses the phone number in the card above. The bill number is saved with the points, so any entry can be checked against the paper bill later. <strong>The same bill number can only earn points once</strong> — a second try is refused. If both branches ever use the same number, write it like A-1234 (Anjo) or T-1234 (Toyota). These points become usable <strong>1 month later</strong>. They are saved straight away — no extra Save press needed.</p>
     </details>
 
     <p class="hint">If an order is cancelled or a mistake happens, cancel the earn entry from the history in the card above, or fix the points with “Add points by hand” (use a − number to take points off).</p>
@@ -3013,23 +3015,40 @@ function addAdjust(){
 function lookupPoints(){
   withCustomer(function(hash, digits){ renderPointsResult(findCustomer(hash), digits); });
 }
+function billNoTaken(billNo){
+  var want = String(billNo || "").trim().toLowerCase();
+  if (!want || !pointsData || !pointsData.customers) return null;
+  for (var ci = 0; ci < pointsData.customers.length; ci++){
+    var es = pointsData.customers[ci].entries || [];
+    for (var ei = 0; ei < es.length; ei++){
+      var e = es[ei];
+      if (e && e.type === "earn" && !e.cancelled && e.billNo && String(e.billNo).trim().toLowerCase() === want) return e;
+    }
+  }
+  return null;
+}
 function addPoints(){
   var amount = Number($("ptAmount").value);
+  var billNo = $("ptBillNo").value.trim();
   if (!$("ptPhone").value.trim()){ showMsg($("pointsMsg"), "Please enter the customer's phone number.", "err"); return; }
-  if (!amount || isNaN(amount) || amount <= 0){ showMsg($("pointsMsg"), "Please enter the order amount.", "err"); return; }
+  if (!amount || isNaN(amount) || amount <= 0){ showMsg($("pointsMsg"), "Please enter the bill amount.", "err"); return; }
+  if (!billNo){ showMsg($("pointsMsg"), "Please enter the bill / receipt number — points for a bill cannot be added without it.", "err"); return; }
+  var dup = billNoTaken(billNo);
+  if (dup){ showMsg($("pointsMsg"), "Bill No. " + billNo + " already has points (added on " + (dup.date || "") + "). One bill can only earn points once — if that entry was wrong, cancel it in the history first.", "err"); return; }
   var pts = Math.floor(amount * 0.02);
-  if (pts <= 0){ showMsg($("pointsMsg"), "Less than 1 point — orders of ¥50+ earn points.", "err"); return; }
+  if (pts <= 0){ showMsg($("pointsMsg"), "Less than 1 point — bills of ¥50+ earn points.", "err"); return; }
   withCustomer(function(hash, digits){
     var rec = findCustomer(hash);
     if (!rec){ rec = { hash: hash, entries: [] }; pointsData.customers.push(rec); }
     var t = todayStr();
-    rec.entries.push({ type: "earn", points: pts, date: t, matures: addOneMonth(t), note: "Order ¥" + Math.round(amount).toLocaleString("en-US") });
+    rec.entries.push({ type: "earn", points: pts, date: t, matures: addOneMonth(t), billNo: billNo, note: "Bill ¥" + Math.round(amount).toLocaleString("en-US") + " · Bill No. " + billNo });
     var idx = rec.entries.length - 1;
     renderPointsResult(rec, digits);
     savePoints().then(function(saved){
       if (!saved) return; /* savePoints already showed the error */
+      $("ptBillNo").value = "";
       showUndoBanner($("pointsMsg"),
-        "✅ " + pts + " pt added to " + fmtPhone(digits) + " — new balance: Available " + pointBalances(rec).available + " pt (usable from " + addOneMonth(t) + ").",
+        "✅ " + pts + " pt added to " + fmtPhone(digits) + " for Bill No. " + billNo + " — new balance: Available " + pointBalances(rec).available + " pt (usable from " + addOneMonth(t) + ").",
         function(){ undoLastAdd(rec, idx, $("pointsMsg"), function(){ renderPointsResult(rec, digits); }); });
     });
   });
