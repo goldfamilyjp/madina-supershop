@@ -731,7 +731,7 @@ function productCats(p){
 }
 function filteredProducts(){
   var q = searchQuery.trim().toLowerCase();
-  return visibleProducts().filter(function(p){
+  var list = visibleProducts().filter(function(p){
     if (activeCat !== "all" && productCats(p).indexOf(activeCat) === -1) return false;
     if (!q) return true;
     var c = catById(p.cat);
@@ -739,6 +739,19 @@ function filteredProducts(){
     var hay = (p.en + " " + (p.jp||"") + " " + (p.idn||"") + " " + (p.size||"") + " " + (c ? c.en + " " + c.jp : "") + " " + (t ? t.idn : "")).toLowerCase();
     return hay.indexOf(q) !== -1;
   });
+  /* Newest first (Ali, 2026-11-30): a freshly added product shows at the
+     TOP of the grid instead of mixed into the list. Sort by the admin's
+     addedAt stamp, newest date first; same-day ties go to the product
+     added later (the admin appends new products at the end of
+     products.json, so a later position in the list = added later). */
+  return list.map(function(p, i){ return { p: p, i: i }; })
+    .sort(function(x, y){
+      var da = typeof x.p.addedAt === "string" ? x.p.addedAt : "";
+      var db = typeof y.p.addedAt === "string" ? y.p.addedAt : "";
+      if (da !== db) return da < db ? 1 : -1;
+      return y.i - x.i;
+    })
+    .map(function(x){ return x.p; });
 }
 
 /* ---------- chips ---------- */
