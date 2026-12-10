@@ -1,0 +1,561 @@
+{
+ "generated": "2026-12-10",
+ "voice": "avocado_v2:MAI_03 (Helio natural voice, pre-recorded clips)",
+ "note": "All prices/FAQ facts from the LIVE shop data fetched 2026-12-10. If a price or FAQ answer changes, regenerate that clip.",
+ "source": {
+  "products_url": "https://goldfamilyjp.github.io/madina-supershop/products.json",
+  "faq_source": "FAQ_ITEMS in index.html",
+  "products": {
+   "product-00": {
+    "name_en": "Bhujia Sev",
+    "price_yen": 350,
+    "size": "200g",
+    "stock": null,
+    "active": true,
+    "id": "bhujia-sev"
+   },
+   "product-01": {
+    "name_en": "Khatta Meetha",
+    "price_yen": 350,
+    "size": "200g",
+    "stock": null,
+    "active": true,
+    "id": "khatta-meetha"
+   },
+   "product-02": {
+    "name_en": "Ambika Chakki Fresh ATTA 5kg",
+    "price_yen": 1690,
+    "size": "5kg",
+    "stock": null,
+    "active": true,
+    "id": "ambika-chakki-fresh-atta-5kg"
+   },
+   "product-03": {
+    "name_en": "Kawan Chapatti",
+    "price_yen": 350,
+    "size": "400g",
+    "stock": null,
+    "active": true,
+    "id": "chapatti"
+   },
+   "product-04": {
+    "name_en": "Ruti 10inch",
+    "price_yen": 498,
+    "size": "10inch",
+    "stock": null,
+    "active": true,
+    "id": "ruti-10inch"
+   },
+   "product-05": {
+    "name_en": "Harvest Golden Paratha 5pcs",
+    "price_yen": 350,
+    "size": "400g",
+    "stock": null,
+    "active": true,
+    "id": "harvest-golden-paratha-5pcs"
+   },
+   "product-06": {
+    "name_en": "Valai Paneer",
+    "price_yen": 1090,
+    "size": "500g",
+    "stock": null,
+    "active": true,
+    "id": "valai-paneer"
+   },
+   "product-07": {
+    "name_en": "Rasgollah",
+    "price_yen": 1090,
+    "size": "500g",
+    "stock": null,
+    "active": true,
+    "id": "rasgollah"
+   },
+   "product-08": {
+    "name_en": "Tamarind juice",
+    "price_yen": 150,
+    "size": "250ml",
+    "stock": null,
+    "active": true,
+    "id": "tamarind-juice"
+   },
+   "product-09": {
+    "name_en": "Mango juice 2L",
+    "price_yen": 690,
+    "size": "2L",
+    "stock": null,
+    "active": true,
+    "id": "mango-juice-2l"
+   },
+   "product-10": {
+    "name_en": "Haldirum Soan papdi Coconut",
+    "price_yen": 450,
+    "size": "250g",
+    "stock": null,
+    "active": true,
+    "id": "haldirum-soan-papdi-coconut"
+   },
+   "product-11": {
+    "name_en": "Moon Dates",
+    "price_yen": 550,
+    "size": "500g",
+    "stock": null,
+    "active": true,
+    "id": "moon-dates"
+   },
+   "product-12": {
+    "name_en": "Ruchi chanachur BBQ",
+    "price_yen": 250,
+    "size": "140g",
+    "stock": null,
+    "active": true,
+    "id": "ruchi-chanachur-bbq"
+   },
+   "product-13": {
+    "name_en": "Indomie Miegoreng",
+    "price_yen": 119,
+    "size": "70g",
+    "stock": null,
+    "active": true,
+    "id": "indomie-miegoreng"
+   },
+   "product-14": {
+    "name_en": "Indomie Soto Mie",
+    "price_yen": 119,
+    "size": "75g",
+    "stock": null,
+    "active": true,
+    "id": "indomie-soto-mie"
+   },
+   "product-15": {
+    "name_en": "Indomie Miegoreng pedas",
+    "price_yen": 119,
+    "size": "80g",
+    "stock": null,
+    "active": true,
+    "id": "indomie-miegoreng-pedas"
+   },
+   "product-16": {
+    "name_en": "Indomie Special Chicken",
+    "price_yen": 119,
+    "size": "75g",
+    "stock": null,
+    "active": true,
+    "id": "indomie-special-chicken"
+   }
+  },
+  "coupon": {
+   "code": "MADINA500",
+   "off_yen": 500,
+   "min_order_yen": 5000,
+   "expiry": "2026-12-31"
+  }
+ },
+ "clips": {
+  "fallback": {
+   "en": {
+    "file": "fallback-en.mp3",
+    "text": "Sorry, I could not find that. Please ask us on WhatsApp and we will help you right away."
+   },
+   "id": {
+    "file": "fallback-id.mp3",
+    "text": "Maaf, saya tidak menemukan jawabannya. Silakan tanya kami lewat WhatsApp, kami akan segera membantu."
+   },
+   "ja": {
+    "file": "fallback-ja.mp3",
+    "text": "申し訳ありません、うまく見つけられませんでした。WhatsAppでお気軽にお問い合わせください。すぐにお答えします。"
+   }
+  },
+  "faq-address": {
+   "en": {
+    "file": "faq-address-en.mp3",
+    "text": "The Anjo shop is at 1-11-13 Imaike-cho, Anjo City. The Toyota shop is at 1-1-1 Hirokute-cho, Toyota City."
+   },
+   "id": {
+    "file": "faq-address-id.mp3",
+    "text": "Toko Anjo ada di Imaike-cho 1-11-13, Kota Anjo. Toko Toyota ada di Hirokute-cho 1-1-1, Kota Toyota."
+   },
+   "ja": {
+    "file": "faq-address-ja.mp3",
+    "text": "安城店は、安城市今池町一丁目十一番十三号です。豊田店は、豊田市広久手町一丁目一番一号です。"
+   }
+  },
+  "faq-contact": {
+   "en": {
+    "file": "faq-contact-en.mp3",
+    "text": "You can call the Anjo shop at 0566-98-9995, or the Toyota shop at 0565-41-5616. You can also message us anytime on WhatsApp."
+   },
+   "id": {
+    "file": "faq-contact-id.mp3",
+    "text": "Telepon toko Anjo: 0566-98-9995. Toko Toyota: 0565-41-5616. Anda juga bisa menghubungi kami kapan saja lewat WhatsApp."
+   },
+   "ja": {
+    "file": "faq-contact-ja.mp3",
+    "text": "お電話は、安城店が0566-98-9995、豊田店が0565-41-5616です。WhatsAppでのご連絡もいつでもどうぞ。"
+   }
+  },
+  "faq-coupon": {
+   "en": {
+    "file": "faq-coupon-en.mp3",
+    "text": "At checkout, enter the coupon code MADINA 500 to get 500 yen off orders of 5,000 yen or more. It is valid until December 31, 2026."
+   },
+   "id": {
+    "file": "faq-coupon-id.mp3",
+    "text": "Saat checkout, masukkan kode kupon MADINA 500 untuk potongan 500 yen pada pesanan 5.000 yen atau lebih. Berlaku sampai 31 Desember 2026."
+   },
+   "ja": {
+    "file": "faq-coupon-ja.mp3",
+    "text": "お会計の時にクーポンコード「マディナ500」を入れると、五千円以上のご注文で五百円引きになります。二千二十六年十二月三十一日まで有効です。"
+   }
+  },
+  "faq-delivery": {
+   "en": {
+    "file": "faq-delivery-en.mp3",
+    "text": "Delivery by courier is free on orders of 10,000 yen or more. Under that, it is 990 yen by bank transfer, or 1,800 yen for cash on delivery. Pickup at the shop is free."
+   },
+   "id": {
+    "file": "faq-delivery-id.mp3",
+    "text": "Ongkos kirim gratis untuk pesanan 10.000 yen atau lebih. Di bawah itu, 990 yen dengan transfer, atau 1.800 yen dengan COD. Ambil di toko gratis."
+   },
+   "ja": {
+    "file": "faq-delivery-ja.mp3",
+    "text": "宅配便の送料は、一万円以上のご注文で無料です。一万円未満の場合、振込で九百九十円、代引きで千八百円です。店頭での受け取りは無料です。"
+   }
+  },
+  "faq-delivery_time": {
+   "en": {
+    "file": "faq-delivery_time-en.mp3",
+    "text": "For bank transfer orders, we ship after your payment is confirmed, and delivery takes about three days. Cash on delivery also takes about three days."
+   },
+   "id": {
+    "file": "faq-delivery_time-id.mp3",
+    "text": "Pesanan transfer dikirim setelah pembayaran terkonfirmasi, dan sampai dalam waktu sekitar tiga hari. COD juga sekitar tiga hari."
+   },
+   "ja": {
+    "file": "faq-delivery_time-ja.mp3",
+    "text": "振込のご注文は、入金確認後に発送し、到着まで約三日かかります。代引きも約三日です。"
+   }
+  },
+  "faq-halal": {
+   "en": {
+    "file": "faq-halal-en.mp3",
+    "text": "Yes. All of our products are 100 percent halal."
+   },
+   "id": {
+    "file": "faq-halal-id.mp3",
+    "text": "Ya. Semua produk kami 100 persen halal."
+   },
+   "ja": {
+    "file": "faq-halal-ja.mp3",
+    "text": "はい。当店の商品は、すべて100パーセント、ハラールです。"
+   }
+  },
+  "faq-hours": {
+   "en": {
+    "file": "faq-hours-en.mp3",
+    "text": "Both the Anjo shop and the Toyota shop are open every day, from 10:30 in the morning to 10 in the evening. There are no closing days."
+   },
+   "id": {
+    "file": "faq-hours-id.mp3",
+    "text": "Toko Anjo dan toko Toyota buka setiap hari, dari jam setengah sebelas pagi sampai jam sepuluh malam. Tidak ada hari libur."
+   },
+   "ja": {
+    "file": "faq-hours-ja.mp3",
+    "text": "安城店と豊田店は、どちらも毎日、朝十時半から夜十時まで営業しています。定休日はありません。"
+   }
+  },
+  "faq-order": {
+   "en": {
+    "file": "faq-order-en.mp3",
+    "text": "To order, just add items to the cart and press Confirm Order. No account is needed. WhatsApp will open, and you just tap Send."
+   },
+   "id": {
+    "file": "faq-order-id.mp3",
+    "text": "Untuk memesan, masukkan barang ke keranjang dan tekan Konfirmasi Pesanan. Tidak perlu akun. WhatsApp akan terbuka, tinggal tekan Kirim."
+   },
+   "ja": {
+    "file": "faq-order-ja.mp3",
+    "text": "ご注文は、カートに入れて「注文を確定する」を押すだけです。アカウントは不要です。WhatsAppが開きますので、そのまま送信してください。"
+   }
+  },
+  "faq-payment": {
+   "en": {
+    "file": "faq-payment-en.mp3",
+    "text": "For pickup, please pay at the shop. For courier delivery, you can pay by Japan Post transfer, bank transfer, or cash on delivery to the courier."
+   },
+   "id": {
+    "file": "faq-payment-id.mp3",
+    "text": "Untuk ambil di toko, silakan bayar di toko. Untuk pengiriman, bisa transfer Japan Post, transfer bank, atau COD, bayar ke kurir."
+   },
+   "ja": {
+    "file": "faq-payment-ja.mp3",
+    "text": "店頭受け取りの場合は、店頭でお支払いください。宅配便の場合は、ゆうちょ振込、銀行振込、または代引きで配達員へのお支払いができます。"
+   }
+  },
+  "faq-points": {
+   "en": {
+    "file": "faq-points-en.mp3",
+    "text": "You earn points with every order. One point is worth one yen, and points can be used one month after your purchase. You can check your balance on this page with your phone number."
+   },
+   "id": {
+    "file": "faq-points-id.mp3",
+    "text": "Anda dapat poin di setiap pesanan. Satu poin senilai satu yen, dan poin bisa dipakai satu bulan setelah pembelian. Cek saldo poin di halaman ini dengan nomor telepon Anda."
+   },
+   "ja": {
+    "file": "faq-points-ja.mp3",
+    "text": "お買い物でポイントが貯まります。一ポイントは一円として使えて、購入のひと月後からご利用いただけます。残高は、このページで電話番号を入れると確認できます。"
+   }
+  },
+  "greet": {
+   "en": {
+    "file": "greet-en.mp3",
+    "text": "Welcome to Madina Halal Super Shop. Ask me about any product, price, delivery, or our shop hours."
+   },
+   "id": {
+    "file": "greet-id.mp3",
+    "text": "Selamat datang di Madina Halal Super Shop. Silakan tanya tentang produk, harga, ongkir, atau jam buka toko."
+   },
+   "ja": {
+    "file": "greet-ja.mp3",
+    "text": "マディナ ハラール スーパーショップへようこそ。商品や価格、送料、営業時間など、お気軽にお尋ねください。"
+   }
+  },
+  "product-00": {
+   "en": {
+    "file": "product-00-en.mp3",
+    "text": "Bhujia Sev, 200 grams, is 350 yen."
+   },
+   "id": {
+    "file": "product-00-id.mp3",
+    "text": "Bhujia Sev, 200 gram, harganya 350 yen."
+   },
+   "ja": {
+    "file": "product-00-ja.mp3",
+    "text": "ブジアセブ、二百グラムは三百五十円です。"
+   }
+  },
+  "product-01": {
+   "en": {
+    "file": "product-01-en.mp3",
+    "text": "Khatta Meetha, 200 grams, is 350 yen."
+   },
+   "id": {
+    "file": "product-01-id.mp3",
+    "text": "Khatta Meetha, 200 gram, harganya 350 yen."
+   },
+   "ja": {
+    "file": "product-01-ja.mp3",
+    "text": "カッタミータ、二百グラムは三百五十円です。"
+   }
+  },
+  "product-02": {
+   "en": {
+    "file": "product-02-en.mp3",
+    "text": "Ambika Chakki Fresh Atta, 5 kilograms, is 1,690 yen."
+   },
+   "id": {
+    "file": "product-02-id.mp3",
+    "text": "Ambika Chakki Fresh Atta, 5 kilogram, harganya 1,690 yen."
+   },
+   "ja": {
+    "file": "product-02-ja.mp3",
+    "text": "アンビカ チャッキフレッシュ アタ、五キログラムは千六百九十円です。"
+   }
+  },
+  "product-03": {
+   "en": {
+    "file": "product-03-en.mp3",
+    "text": "Kawan Chapatti, 400 grams, is 350 yen."
+   },
+   "id": {
+    "file": "product-03-id.mp3",
+    "text": "Kawan Chapatti, 400 gram, harganya 350 yen."
+   },
+   "ja": {
+    "file": "product-03-ja.mp3",
+    "text": "カワン チャパティ、四百グラムは三百五十円です。"
+   }
+  },
+  "product-04": {
+   "en": {
+    "file": "product-04-en.mp3",
+    "text": "Ruti, 10 inch, is 498 yen."
+   },
+   "id": {
+    "file": "product-04-id.mp3",
+    "text": "Ruti, 10 inci, harganya 498 yen."
+   },
+   "ja": {
+    "file": "product-04-ja.mp3",
+    "text": "ルティ、十インチは四百九十八円です。"
+   }
+  },
+  "product-05": {
+   "en": {
+    "file": "product-05-en.mp3",
+    "text": "Harvest Golden Paratha, 5 pieces, 400 grams, is 350 yen."
+   },
+   "id": {
+    "file": "product-05-id.mp3",
+    "text": "Harvest Golden Paratha, isi 5, 400 gram, harganya 350 yen."
+   },
+   "ja": {
+    "file": "product-05-ja.mp3",
+    "text": "ハーベスト ゴールデンパラタ 五枚入り、四百グラムは三百五十円です。"
+   }
+  },
+  "product-06": {
+   "en": {
+    "file": "product-06-en.mp3",
+    "text": "Valai Paneer, 500 grams, is 1,090 yen."
+   },
+   "id": {
+    "file": "product-06-id.mp3",
+    "text": "Valai Paneer, 500 gram, harganya 1,090 yen."
+   },
+   "ja": {
+    "file": "product-06-ja.mp3",
+    "text": "バライ パニール、五百グラムは千九十円です。"
+   }
+  },
+  "product-07": {
+   "en": {
+    "file": "product-07-en.mp3",
+    "text": "Rasgollah, 500 grams, is 1,090 yen."
+   },
+   "id": {
+    "file": "product-07-id.mp3",
+    "text": "Rasgollah, 500 gram, harganya 1,090 yen."
+   },
+   "ja": {
+    "file": "product-07-ja.mp3",
+    "text": "ラスゴッラ、五百グラムは千九十円です。"
+   }
+  },
+  "product-08": {
+   "en": {
+    "file": "product-08-en.mp3",
+    "text": "Tamarind Juice, 250 milliliters, is 150 yen."
+   },
+   "id": {
+    "file": "product-08-id.mp3",
+    "text": "Jus Asam Jawa, 250 mililiter, harganya 150 yen."
+   },
+   "ja": {
+    "file": "product-08-ja.mp3",
+    "text": "タマリンドジュース、二百五十ミリリットルは百五十円です。"
+   }
+  },
+  "product-09": {
+   "en": {
+    "file": "product-09-en.mp3",
+    "text": "Mango Juice, 2 liters, is 690 yen."
+   },
+   "id": {
+    "file": "product-09-id.mp3",
+    "text": "Jus Mangga, 2 liter, harganya 690 yen."
+   },
+   "ja": {
+    "file": "product-09-ja.mp3",
+    "text": "マンゴージュース、二リットルは六百九十円です。"
+   }
+  },
+  "product-10": {
+   "en": {
+    "file": "product-10-en.mp3",
+    "text": "Haldirum Soan Papdi Coconut, 250 grams, is 450 yen."
+   },
+   "id": {
+    "file": "product-10-id.mp3",
+    "text": "Haldirum Soan Papdi Kelapa, 250 gram, harganya 450 yen."
+   },
+   "ja": {
+    "file": "product-10-ja.mp3",
+    "text": "ハルディラム ソーンパプディ ココナッツ、二百五十グラムは四百五十円です。"
+   }
+  },
+  "product-11": {
+   "en": {
+    "file": "product-11-en.mp3",
+    "text": "Moon Dates, 500 grams, is 550 yen."
+   },
+   "id": {
+    "file": "product-11-id.mp3",
+    "text": "Kurma Moon, 500 gram, harganya 550 yen."
+   },
+   "ja": {
+    "file": "product-11-ja.mp3",
+    "text": "ムーン デーツ、五百グラムは五百五十円です。"
+   }
+  },
+  "product-12": {
+   "en": {
+    "file": "product-12-en.mp3",
+    "text": "Ruchi Chanachur B B Q, 140 grams, is 250 yen."
+   },
+   "id": {
+    "file": "product-12-id.mp3",
+    "text": "Ruchi Chanachur BBQ, 140 gram, harganya 250 yen."
+   },
+   "ja": {
+    "file": "product-12-ja.mp3",
+    "text": "ルチ チャナチュール バーベキュー、百四十グラムは二百五十円です。"
+   }
+  },
+  "product-13": {
+   "en": {
+    "file": "product-13-en.mp3",
+    "text": "Indomie Miegoreng, 70 grams, is 119 yen."
+   },
+   "id": {
+    "file": "product-13-id.mp3",
+    "text": "Indomie Miegoreng, 70 gram, harganya 119 yen."
+   },
+   "ja": {
+    "file": "product-13-ja.mp3",
+    "text": "インドミー ミーゴレン、七十グラムは百十九円です。"
+   }
+  },
+  "product-14": {
+   "en": {
+    "file": "product-14-en.mp3",
+    "text": "Indomie Soto Mie, 75 grams, is 119 yen."
+   },
+   "id": {
+    "file": "product-14-id.mp3",
+    "text": "Indomie Soto Mie, 75 gram, harganya 119 yen."
+   },
+   "ja": {
+    "file": "product-14-ja.mp3",
+    "text": "インドミー ソトミー、七十五グラムは百十九円です。"
+   }
+  },
+  "product-15": {
+   "en": {
+    "file": "product-15-en.mp3",
+    "text": "Indomie Miegoreng Pedas, 80 grams, is 119 yen."
+   },
+   "id": {
+    "file": "product-15-id.mp3",
+    "text": "Indomie Miegoreng Pedas, 80 gram, harganya 119 yen."
+   },
+   "ja": {
+    "file": "product-15-ja.mp3",
+    "text": "インドミー ミーゴレン ペダス、八十グラムは百十九円です。"
+   }
+  },
+  "product-16": {
+   "en": {
+    "file": "product-16-en.mp3",
+    "text": "Indomie Special Chicken, 75 grams, is 119 yen."
+   },
+   "id": {
+    "file": "product-16-id.mp3",
+    "text": "Indomie Special Chicken, 75 gram, harganya 119 yen."
+   },
+   "ja": {
+    "file": "product-16-ja.mp3",
+    "text": "インドミー スペシャルチキン、七十五グラムは百十九円です。"
+   }
+  }
+ }
+}
