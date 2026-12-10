@@ -519,6 +519,9 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
 @media(min-width:760px){.voice-panel{left:50%; right:auto; transform:translateX(-50%); width:640px; border-radius:18px; bottom:16px;}}
 .voice-panel h2{font-size:1.2rem; color:#7a1f1f;}
 .voice-panel .close-x{float:right; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--muted);}
+.voice-stage{position:relative; width:120px; height:120px; margin:2px auto 8px; border-radius:50%; border:3px solid var(--gold); overflow:hidden; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,.25);}
+.voice-stage img,.voice-stage video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none;}
+.voice-stage .on{display:block;}
 .voice-langs{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;}
 .voice-lang{border:2px solid #7a1f1f; background:#fff; color:#7a1f1f; border-radius:999px; padding:9px 14px; font-size:1rem; font-weight:700; cursor:pointer; min-height:44px;}
 .voice-lang.active{background:#7a1f1f; color:#fff;}
@@ -541,15 +544,22 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
 <div class="voice-overlay" id="voiceOverlay"></div>
 <div class="voice-panel" id="voicePanel" aria-label="Voice assistant">
   <button type="button" class="close-x" id="voiceCloseBtn" aria-label="Close">×</button>
-  <h2>🎤 Voice Assistant <span style="font-size:.85em">/ ボイス案内 / Asisten Suara</span></h2>
+  <h2>🎤 Voice Assistant <span style="font-size:.85em">/ ボイス案内 / Asisten Suara / বাংলা</span></h2>
+  <div class="voice-stage" id="voiceStage" aria-hidden="true">
+    <img id="voiceStageImg" class="on" src="support-avatar.png" alt="">
+    <video id="voiceVidSalam" src="deploy-assets/avatar-salam.mp4" poster="support-avatar.png" muted playsinline preload="metadata"></video>
+    <video id="voiceVidTalk" src="deploy-assets/avatar-talking.mp4" poster="support-avatar.png" muted playsinline loop preload="metadata"></video>
+    <video id="voiceVidBye" src="deploy-assets/avatar-bye.mp4" poster="support-avatar.png" muted playsinline preload="metadata"></video>
+  </div>
   <div class="voice-langs" id="voiceLangs">
     <button type="button" class="voice-lang active" data-vlang="auto">Auto</button>
     <button type="button" class="voice-lang" data-vlang="en">English</button>
     <button type="button" class="voice-lang" data-vlang="ja">日本語</button>
     <button type="button" class="voice-lang" data-vlang="id">Indonesia</button>
+    <button type="button" class="voice-lang" data-vlang="bn">বাংলা</button>
   </div>
   <button type="button" class="voice-mic" id="voiceMicBtn" aria-label="Tap and speak">🎤</button>
-  <p class="voice-note" id="voiceNote">Tap the microphone and ask — or tap a question below.<br>マイクを押して話しかけてください。下の質問でもOKです。<br>Tekan mikrofon dan bicara — atau tekan pertanyaan di bawah.</p>
+  <p class="voice-note" id="voiceNote">Tap the microphone and ask — or tap a question below.<br>マイクを押して話しかけてください。下の質問でもOKです。<br>Tekan mikrofon dan bicara — atau tekan pertanyaan di bawah.<br>মাইকে চাপ দিয়ে বলুন — অথবা নিচের প্রশ্নে চাপ দিন।</p>
   <div class="voice-heard" id="voiceHeard"></div>
   <div class="voice-chips" id="voiceChips"></div>
   <div class="voice-answer" id="voiceAnswer"></div>
@@ -563,8 +573,8 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
 <script>
 (function(){
   "use strict";
-  var LANGS = ["en","ja","id"];
-  var REC_LANG = { en:"en-US", ja:"ja-JP", id:"id-ID" };
+  var LANGS = ["en","ja","id","bn"];
+  var REC_LANG = { en:"en-US", ja:"ja-JP", id:"id-ID", bn:"bn-BD" };
   var state = { lang:"auto", manifest:null, greeted:false };
   var $ = function(id){ return document.getElementById(id); };
   var panel=$("voicePanel"), overlay=$("voiceOverlay"), audio=$("voiceAudio");
@@ -575,7 +585,7 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
   }
   function closePanel(){ panel.classList.remove("show"); overlay.classList.remove("show"); stopAudio(); }
   $("voiceOpenBtn").addEventListener("click", openPanel);
-  $("voiceCloseBtn").addEventListener("click", closePanel);
+  $("voiceCloseBtn").addEventListener("click", closeWithBye);
   overlay.addEventListener("click", closePanel);
 
   $("voiceLangs").querySelectorAll("[data-vlang]").forEach(function(b){
@@ -601,7 +611,54 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
   fetch("voice/manifest.json", { cache:"no-store" }).then(function(r){ return r.json(); })
     .then(function(m){ state.manifest = m; }).catch(function(){ state.manifest = null; });
 
-  function stopAudio(){ try{ audio.pause(); audio.currentTime=0; }catch(e){} if(window.speechSynthesis) speechSynthesis.cancel(); }
+  /* ---- animated avatar stage: salam on greeting, talking loop during answers, bye on close.
+         Any video failure falls back silently to the static avatar image. ---- */
+  var stageImg=$("voiceStageImg"), vidSalam=$("voiceVidSalam"), vidTalk=$("voiceVidTalk"), vidBye=$("voiceVidBye");
+  var vidBroken={ salam:false, talking:false, bye:false };
+  var speakMode="talking", byeClosing=false, byeTimer=null;
+  function stageShow(which){
+    var map={ salam:vidSalam, talking:vidTalk, bye:vidBye };
+    var target = map[which] || null;
+    if(target && vidBroken[which]) target=null;
+    [vidSalam,vidTalk,vidBye].forEach(function(v){
+      if(v===target){ v.classList.add("on"); }
+      else { v.classList.remove("on"); try{ v.pause(); }catch(e){} }
+    });
+    if(target){
+      stageImg.classList.remove("on");
+      if(which!=="talking" || target.paused){ try{ target.currentTime=0; }catch(e){} }
+      var pr=target.play();
+      if(pr && pr.catch) pr.catch(function(){ stageShow("static"); });
+    } else {
+      stageImg.classList.add("on");
+    }
+  }
+  [["salam",vidSalam],["talking",vidTalk],["bye",vidBye]].forEach(function(pair){
+    pair[1].addEventListener("error", function(){
+      vidBroken[pair[0]]=true;
+      if(pair[1].classList.contains("on")) stageShow("static");
+    }, true);
+  });
+  audio.addEventListener("playing", function(){ stageShow(speakMode); });
+  audio.addEventListener("ended", function(){ stageShow("static"); });
+  audio.addEventListener("pause", function(){ if(!byeClosing) stageShow("static"); });
+  vidBye.addEventListener("ended", function(){ if(byeClosing) finishByeClose(); });
+  function finishByeClose(){
+    if(byeTimer){ clearTimeout(byeTimer); byeTimer=null; }
+    byeClosing=false;
+    closePanel();
+  }
+  function closeWithBye(){
+    if(byeClosing) return;
+    if(vidBroken.bye){ closePanel(); return; }
+    byeClosing=true;
+    stopAudio();
+    stageShow("bye");
+    if(!vidBye.classList.contains("on")){ finishByeClose(); return; }
+    byeTimer=setTimeout(finishByeClose, 2500);
+  }
+
+  function stopAudio(){ try{ audio.pause(); audio.currentTime=0; }catch(e){} if(window.speechSynthesis) speechSynthesis.cancel(); stageShow("static"); }
   $("voiceStopBtn").addEventListener("click", stopAudio);
 
   function showAnswer(text){
@@ -609,6 +666,7 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
   }
   function speak(key, lang){
     stopAudio();
+    speakMode = (key==="greet") ? "salam" : "talking";
     var text = clipText(key, lang);
     if(text) showAnswer(text);
     audio.src = clipFile(key, lang);
@@ -622,11 +680,15 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
     if(!text || !window.speechSynthesis) return;
     var u = new SpeechSynthesisUtterance(text);
     u.lang = REC_LANG[lang] || "en-US";
+    u.onstart = function(){ stageShow(speakMode); };
+    u.onend = function(){ stageShow("static"); };
+    u.onerror = function(){ stageShow("static"); };
     speechSynthesis.speak(u);
   }
 
   /* ---- language detection from the question text ---- */
   function detectLang(text){
+    if(/[\u0980-\u09FF]/.test(text)) return "bn";
     if(/[぀-ヿ一-鿿]/.test(text)) return "ja";
     if(/(berapa|harga|ongkir|ongkos|kirim|bayar|halal|kurma|pesan|toko|buka|poin|kupon|alamat|telepon|berapa lama)/i.test(text)) return "id";
     return "en";
@@ -634,18 +696,25 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
 
   /* ---- keyword matching over the same product / FAQ data the page uses ---- */
   var FAQ_KEYS = [
-    { key:"faq-delivery",    words:["delivery fee","shipping","postage","送料","ongkir","ongkos kirim","delivery cost"] },
-    { key:"faq-delivery_time", words:["how long","arrive","何日","届く","berapa lama","sampai"] },
-    { key:"faq-payment",     words:["payment","pay","支払","bayar","cod","transfer"] },
-    { key:"faq-points",      words:["point","ポイント","poin"] },
-    { key:"faq-hours",       words:["hour","open","close","営業時間","何時","jam buka","buka jam"] },
-    { key:"faq-address",     words:["address","where","住所","場所","alamat","dimana","di mana"] },
-    { key:"faq-halal",       words:["halal","ハラール","ハラル"] },
-    { key:"faq-order",       words:["order","注文","pesan","memesan","buy"] },
-    { key:"faq-coupon",      words:["coupon","discount","クーポン","割引","kupon","diskon"] },
-    { key:"faq-contact",     words:["phone","call","contact","電話","連絡","telepon","hubungi"] }
+    { key:"faq-delivery",    words:["delivery fee","shipping","postage","送料","ongkir","ongkos kirim","delivery cost","ডেলিভারি খরচ","কুরিয়ার খরচ","পাঠানোর খরচ","ডেলিভারি চার্জ"] },
+    { key:"faq-delivery_time", words:["how long","arrive","何日","届く","berapa lama","sampai","কত দিন","কতদিন","পৌঁছাতে কত","কবে পৌঁছাবে"] },
+    { key:"faq-payment",     words:["payment","pay","支払","bayar","cod","transfer","পেমেন্ট","পরিশোধ","টাকা দেব","ক্যাশ অন ডেলিভারি"] },
+    { key:"faq-points",      words:["point","ポイント","poin","পয়েন্ট"] },
+    { key:"faq-hours",       words:["hour","open","close","営業時間","何時","jam buka","buka jam","কখন খোলে","কয়টায় খোলে","খোলার সময়","কখন বন্ধ","খোলা থাকে"] },
+    { key:"faq-address",     words:["address","where","住所","場所","alamat","dimana","di mana","ঠিকানা","কোথায়","দোকান কোথায়"] },
+    { key:"faq-halal",       words:["halal","ハラール","ハラル","হালাল"] },
+    { key:"faq-order",       words:["order","注文","pesan","memesan","buy","অর্ডার","কিনতে চাই","কীভাবে কিনব","কিভাবে কিনব"] },
+    { key:"faq-coupon",      words:["coupon","discount","クーポン","割引","kupon","diskon","কুপন","ছাড়","ডিসকাউন্ট"] },
+    { key:"faq-contact",     words:["phone","call","contact","電話","連絡","telepon","hubungi","ফোন নম্বর","যোগাযোগ","ফোন","কল করব"] }
   ];
   function norm(s){ return (s||"").toLowerCase().replace(/\s+/g," "); }
+  var BN_ALIASES = {
+    0:["ভুজিয়া","সেভ"], 1:["খাট্টা"], 2:["আটা","চাক্কি"], 3:["চাপাতি","চাপাটি"],
+    4:["রুটি"], 5:["পরোটা","পরাটা"], 6:["পনির"], 7:["রসগোল্লা"],
+    8:["তেঁতুল"], 9:["আমের জুস","আমের রস","ম্যাংগো"], 10:["পাপড়ি"],
+    11:["খেজুর"], 12:["চানাচুর"],
+    13:["ইন্দোমি"], 14:["ইন্দোমি","সোতো"], 15:["ইন্দোমি","পেদাস","ঝাল"], 16:["ইন্দোমি","চিকেন"]
+  };
   function matchProduct(text){
     var t = norm(text), best=null, bestScore=0;
     var list = (typeof PRODUCTS!=="undefined") ? PRODUCTS : [];
@@ -655,6 +724,7 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
       var tokens = name.split(/[^a-z0-9]+/).filter(function(w){ return w.length>=3; });
       var score=0;
       tokens.forEach(function(w){ if(t.indexOf(w)>=0) score++; });
+      (BN_ALIASES[i]||[]).forEach(function(w){ if(t.indexOf(w)>=0) score+=2; });
       if(name && t.indexOf(name)>=0) score+=3;
       if(score>bestScore){ bestScore=score; best={ idx:i, key:"product-"+("0"+i).slice(-2) }; }
     });
@@ -682,10 +752,11 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
 
   /* ---- sample question chips ---- */
   var CHIPS = {
-    auto:["How much is the atta?","アタはいくらですか？","Berapa ongkir?","Is it halal?","Ada kurma?","営業時間は？"],
+    auto:["How much is the atta?","アタはいくらですか？","Berapa ongkir?","Is it halal?","Ada kurma?","営業時間は？","আটার দাম কত?"],
     en:["How much is the atta?","How much is delivery?","Is it halal?","What are the shop hours?","How do I order?","Do you have dates?"],
     ja:["アタはいくらですか？","送料はいくら？","ハラールですか？","営業時間は？","注文方法は？","デーツはありますか？"],
-    id:["Berapa harga atta?","Berapa ongkir?","Apakah halal?","Jam buka toko?","Cara memesan?","Ada kurma?"]
+    id:["Berapa harga atta?","Berapa ongkir?","Apakah halal?","Jam buka toko?","Cara memesan?","Ada kurma?"],
+    bn:["আটার দাম কত?","ডেলিভারি খরচ কত?","সব হালাল তো?","দোকান কখন খোলে?","খেজুর আছে?","অর্ডার করব কীভাবে?"]
   };
   function renderChips(){
     var el=$("voiceChips"); el.innerHTML="";
@@ -704,7 +775,7 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec=null;
   if(!SR){
-    $("voiceNote").innerHTML = "Voice hearing is not available in this browser — please tap a question or type below.<br>このブラウザでは音声入力が使えません。下の質問をタップするか、入力してください。<br>Suara tidak tersedia di browser ini — tekan pertanyaan atau ketik di bawah.";
+    $("voiceNote").innerHTML = "Voice hearing is not available in this browser — please tap a question or type below.<br>このブラウザでは音声入力が使えません。下の質問をタップするか、入力してください。<br>Suara tidak tersedia di browser ini — tekan pertanyaan atau ketik di bawah.<br>এই ব্রাউজারে ভয়েস শোনা যাচ্ছে না — নিচের প্রশ্নে চাপ দিন বা লিখুন।";
   } else {
     $("voiceMicBtn").addEventListener("click", function(){
       if(rec){ try{ rec.stop(); }catch(e){} return; }
