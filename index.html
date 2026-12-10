@@ -509,8 +509,9 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
 
 <!-- ===== Voice assistant (pre-recorded natural-voice clips in voice/) ===== -->
 <style>
-.voice-fab{position:fixed; top:140px; right:12px; width:48px; height:48px; border-radius:50%; border:2px solid var(--gold); background:#7a1f1f; color:#fff; font-size:1.3rem; line-height:1; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,.3); z-index:45; display:flex; align-items:center; justify-content:center; padding:0;}
-.voice-fab:active{background:#5c1515;}
+.voice-fab{position:fixed; top:132px; right:12px; width:64px; height:64px; border-radius:50%; border:3px solid var(--gold); background:#fff; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.35); z-index:45; padding:0;}
+.voice-fab img{width:100%; height:100%; border-radius:50%; display:block; object-fit:cover;}
+.voice-fab-label{position:absolute; left:50%; transform:translateX(-50%); bottom:-9px; background:#1b7a43; color:#fff; font-size:.68rem; font-weight:800; padding:2px 9px; border-radius:999px; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.3); letter-spacing:.02em;}
 .voice-overlay{position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:80; display:none;}
 .voice-overlay.show{display:block;}
 .voice-panel{position:fixed; left:0; right:0; bottom:0; max-height:82vh; overflow-y:auto; background:#fff; border-radius:18px 18px 0 0; z-index:90; padding:14px 14px 18px; display:none;}
@@ -536,7 +537,7 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
 .voice-row button{background:var(--green); color:#fff; border:none; border-radius:12px; padding:12px 18px; font-size:1rem; font-weight:700; cursor:pointer; min-height:48px;}
 .voice-stop{background:#555 !important;}
 </style>
-<button type="button" class="voice-fab" id="voiceOpenBtn" aria-label="Voice assistant ボイス案内 / Asisten suara">🎤</button>
+<button type="button" class="voice-fab" id="voiceOpenBtn" aria-label="Voice assistant ボイス案内 / Asisten suara"><img src="support-avatar.png" alt="Customer support"><span class="voice-fab-label">Ask me</span></button>
 <div class="voice-overlay" id="voiceOverlay"></div>
 <div class="voice-panel" id="voicePanel" aria-label="Voice assistant">
   <button type="button" class="close-x" id="voiceCloseBtn" aria-label="Close">×</button>
