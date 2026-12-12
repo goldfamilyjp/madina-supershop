@@ -2305,10 +2305,21 @@ function renderRestaurantOrders(j){
     rows.forEach(function(row){ html += restaurantCardHtml(headers, row); });
     return html;
   }
-  $("restaurantResult").innerHTML =
-    section("🍽", "ORDERS", orders, "#1a7f37")
-    + section("📅", "RESERVATIONS", reservations, "#7b2d8b")
-; /* halal-food/supershop rows hidden here */
+  window._restOrdersHtml = section("🍽", "ORDERS", orders, "#1a7f37");
+  window._restResHtml = section("📅", "RESERVATIONS", reservations, "#7b2d8b");
+  var tabs = '<div style="display:flex;gap:10px;margin:18px 0 4px">'
+    + '<button type="button" id="rest-tab-orders" onclick="showRestTab(\'orders\')" style="flex:1;padding:16px 8px;font-size:1.25rem;font-weight:800;border-radius:14px;border:3px solid #1a7f37;background:#1a7f37;color:#fff;cursor:pointer">🍽 ORDERS (' + orders.length + ')</button>'
+    + '<button type="button" id="rest-tab-res" onclick="showRestTab(\'res\')" style="flex:1;padding:16px 8px;font-size:1.25rem;font-weight:800;border-radius:14px;border:3px solid #7b2d8b;background:#fff;color:#7b2d8b;cursor:pointer">📅 RESERVATIONS (' + reservations.length + ')</button>'
+    + '</div><div id="rest-tab-body"></div>';
+  $("restaurantResult").innerHTML = tabs;
+  showRestTab("orders");
+}
+function showRestTab(which){
+  var body = $("rest-tab-body"); if (!body) return;
+  body.innerHTML = which === "res" ? (window._restResHtml || "") : (window._restOrdersHtml || "");
+  var bo = $("rest-tab-orders"), br = $("rest-tab-res");
+  if (bo){ bo.style.background = which === "res" ? "#fff" : "#1a7f37"; bo.style.color = which === "res" ? "#1a7f37" : "#fff"; }
+  if (br){ br.style.background = which === "res" ? "#7b2d8b" : "#fff"; br.style.color = which === "res" ? "#fff" : "#7b2d8b"; }
 }
 function loadRestaurantOrders(){
   if (restaurantLoading) return;
