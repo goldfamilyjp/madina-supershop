@@ -523,21 +523,21 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
 .voice-stage img,.voice-stage video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none;}
 .voice-stage .on{display:block;}
 .voice-langs{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;}
-.voice-lang{border:2px solid #7a1f1f; background:#fff; color:#7a1f1f; border-radius:999px; padding:9px 14px; font-size:1rem; font-weight:700; cursor:pointer; min-height:44px;}
+.voice-lang{border:2px solid #7a1f1f; background:#fff; color:#7a1f1f; border-radius:999px; padding:13px 20px; font-size:1.15rem; font-weight:700; cursor:pointer; min-height:56px;}
 .voice-lang.active{background:#7a1f1f; color:#fff;}
 .voice-mic{display:block; width:96px; height:96px; margin:10px auto; border-radius:50%; border:3px solid var(--gold); background:#7a1f1f; color:#fff; font-size:2.4rem; cursor:pointer; box-shadow:0 6px 16px rgba(0,0,0,.3);}
 .voice-mic.listening{background:#c62828; animation:voicepulse 1.1s infinite;}
 @keyframes voicepulse{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
-.voice-note{text-align:center; color:var(--muted); font-size:.95rem; margin:4px 0 10px;}
-.voice-heard{background:#f4f4f4; border-radius:12px; padding:10px 12px; font-size:1rem; display:none; margin-bottom:10px;}
+.voice-note{text-align:center; color:var(--muted); font-size:1.05rem; margin:6px 0 12px;}
+.voice-heard{background:#f4f4f4; border-radius:12px; padding:12px 14px; font-size:1.15rem; font-weight:600; display:none; margin-bottom:12px;}
 .voice-heard.show{display:block;}
-.voice-chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
-.voice-chip{border:2px solid var(--green); background:#fff; color:var(--green); border-radius:999px; padding:10px 14px; font-size:1rem; font-weight:700; cursor:pointer; line-height:1.35; min-height:44px;}
-.voice-answer{background:var(--gold-soft); border-radius:12px; padding:14px; font-size:1.05rem; line-height:1.55; display:none;}
+.voice-chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;}
+.voice-chip{border:2px solid var(--green); background:#eafaf1; color:#064d29; border-radius:999px; padding:14px 18px; font-size:1.15rem; font-weight:700; cursor:pointer; line-height:1.35; min-height:56px;}
+.voice-answer{background:var(--gold-soft); border-radius:12px; padding:16px; font-size:1.2rem; font-weight:600; line-height:1.55; display:none;}
 .voice-answer.show{display:block;}
 .voice-row{display:flex; gap:8px; margin-top:10px;}
-.voice-row input{flex:1; font-size:1rem; padding:12px; border:2px solid #ccc; border-radius:12px; min-height:48px;}
-.voice-row button{background:var(--green); color:#fff; border:none; border-radius:12px; padding:12px 18px; font-size:1rem; font-weight:700; cursor:pointer; min-height:48px;}
+.voice-row input{flex:1; font-size:1.15rem; padding:14px; border:2px solid var(--green); border-radius:12px; min-height:56px;}
+.voice-row button{background:var(--green); color:#fff; border:none; border-radius:12px; padding:14px 24px; font-size:1.15rem; font-weight:700; cursor:pointer; min-height:56px;}
 .voice-stop{background:#555 !important;}
 </style>
 <button type="button" class="voice-fab" id="voiceOpenBtn" aria-label="Voice assistant ボイス案内 / Asisten suara"><img src="support-avatar.png" alt="Customer support"><span class="voice-fab-label">Ask me</span></button>
