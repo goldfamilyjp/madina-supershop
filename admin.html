@@ -103,6 +103,9 @@ code{background:#eef3ee; padding:1px 6px; border-radius:6px; font-size:.9em;}
 .tabbar{position:sticky; top:0; z-index:60; display:flex; gap:6px; overflow-x:auto; padding:8px 2px; margin:0 0 14px; background:var(--bg); -webkit-overflow-scrolling:touch; scrollbar-width:thin;}
 .tab-btn{flex:0 0 auto; min-height:48px; padding:10px 14px; border:2px solid var(--green); border-radius:999px; background:#fff; color:var(--green-dark); font-size:.95rem; font-weight:700; cursor:pointer; white-space:nowrap;}
 .tab-btn.on{background:var(--green); color:#fff; box-shadow:inset 0 -4px 0 var(--gold);}
+.section-bar{display:flex; gap:10px; margin:0 0 12px;}
+.section-btn{flex:1 1 0; min-height:56px; padding:12px 8px; font-size:20px; font-weight:800; border:3px solid var(--green); border-radius:14px; background:#fff; color:var(--green-dark); cursor:pointer;}
+.section-btn.on{background:var(--green); color:#fff; box-shadow:inset 0 -5px 0 var(--gold);}
 /* ---------- customers table ---------- */
 .cust-table{width:100%; border-collapse:collapse; margin-top:10px; font-size:.95rem;}
 .cust-table th,.cust-table td{border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top;}
@@ -213,11 +216,16 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
 
   <div class="msg info" id="tokenNotice">Setup needed: log in with your password — tap the ⚙️ Setup tab at the top of this page.</div>
 
-  <!-- ===== Tab bar — one section at a time ===== -->
+  <!-- ===== Two big sections: Supershop / Restaurant ===== -->
+  <div class="section-bar" id="sectionBar">
+    <button type="button" class="section-btn on" data-section-btn="supershop" aria-selected="true">🛒 Supershop</button>
+    <button type="button" class="section-btn" data-section-btn="restaurant" aria-selected="false">🍽 Restaurant</button>
+  </div>
+
+  <!-- ===== Tab bar — one section at a time (Supershop tabs) ===== -->
   <nav class="tabbar" id="tabBar">
     <button type="button" class="tab-btn" data-tab-btn="products">📦 Products</button>
     <button type="button" class="tab-btn" data-tab-btn="orders">🧾 Orders</button>
-    <button type="button" class="tab-btn" data-tab-btn="restaurant">🍽 Restaurant Orders</button>
     <button type="button" class="tab-btn" data-tab-btn="customers">👥 Customers</button>
     <button type="button" class="tab-btn" data-tab-btn="quickpoints">⚡ Quick Points</button>
     <button type="button" class="tab-btn" data-tab-btn="points">🪙 Points</button>
@@ -448,6 +456,7 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
   <section class="panel" id="restaurantPanel">
     <h2>🍽 Restaurant Orders</h2>
     <p class="hint">Restaurant orders and <strong>reservation requests</strong> from the menu site, newest first — separate from Supershop orders below. No Google login needed: your saved admin password on this device is used.</p>
+    <div id="restaurantSummary"></div>
     <button type="button" class="big-btn gold" id="restaurantLoadBtn">↻ Refresh list</button>
     <div class="msg" id="restaurantMsg"></div>
     <div id="restaurantResult"></div>
@@ -2203,7 +2212,83 @@ function restaurantSectionHtml(title, data){
   data.rows.forEach(function(row){ html += restaurantCardHtml(data.headers || [], row); });
   return html;
 }
+/*REST-SUMMARY-START*/
+/* Sales/status summary from the form-tab rows. Restaurant orders are
+   rows whose details carry the restaurant-order prefix, reservations
+   carry the reservation prefix; anything else in the tab (Supershop
+   fallback orders, tests) is ignored. Dates are the JST timestamps
+   the script formats as yyyy-MM-dd HH:mm:ss. Defensive: a row or
+   total that cannot be parsed is skipped, never throws. */
+function parseYenCell(v){
+  try {
+    if (typeof v === "number") return isFinite(v) ? v : null;
+    var s = String(v == null ? "" : v).replace(/[,\uFF0C\s]/g, "");
+    var m = s.match(/(\d+(?:\.\d+)?)/);
+    if (!m) return null;
+    var n = parseFloat(m[1]);
+    return isFinite(n) ? n : null;
+  } catch (e) { return null; }
+}
+function restaurantSummary(data, todayStr){
+  var out = { ordersToday: 0, ordersWeek: 0, resToday: 0, resWeek: 0,
+              salesToday: 0, salesWeek: 0 };
+  try {
+    if (!data || !Array.isArray(data.rows)) return out;
+    var headers = data.headers || [];
+    var totalIdx = 2;
+    for (var h = 0; h < headers.length; h++){
+      if (/合計|total/i.test(String(headers[h] || ""))){ totalIdx = h; break; }
+    }
+    var t = Date.parse(todayStr + "T00:00:00Z");
+    if (!isFinite(t)) return out;
+    var weekStart = new Date(t - 6 * 86400000).toISOString().slice(0, 10);
+    data.rows.forEach(function(row){
+      try {
+        if (!Array.isArray(row)) return;
+        var d = String(row[0] == null ? "" : row[0]).slice(0, 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+        var text = row.map(function(c){ return String(c == null ? "" : c); }).join(" ");
+        var isRes = /予約リクエスト|RESERVATION/.test(text);
+        var isOrder = !isRes && /レストラン注文/.test(text);
+        if (!isRes && !isOrder) return;
+        var isToday = d === todayStr;
+        var inWeek = d >= weekStart && d <= todayStr;
+        if (!isToday && !inWeek) return;
+        if (isRes){
+          if (isToday) out.resToday++;
+          if (inWeek) out.resWeek++;
+        } else {
+          if (isToday) out.ordersToday++;
+          if (inWeek) out.ordersWeek++;
+          var total = parseYenCell(row[totalIdx]);
+          if (total != null){
+            if (isToday) out.salesToday += total;
+            if (inWeek) out.salesWeek += total;
+          }
+        }
+      } catch (e) {}
+    });
+  } catch (e) {}
+  return out;
+}
+/*REST-SUMMARY-END*/
+function restaurantSummaryHtml(data){
+  var s = restaurantSummary(data, todayJstStr());
+  function card(title, big, sub){
+    return '<div class="sales-card"><div class="sc-title">' + title + '</div>'
+      + '<div class="sc-sales" style="font-size:1.9rem">' + big + '</div>'
+      + '<div class="sc-sub">' + sub + '</div></div>';
+  }
+  return '<h3 style="font-size:1.4rem;margin:6px 0 0">Restaurant status</h3>'
+    + '<div class="sales-cards">'
+    + card("ORDERS TODAY", s.ordersToday, "last 7 days: " + s.ordersWeek)
+    + card("RESERVATIONS TODAY", s.resToday, "last 7 days: " + s.resWeek)
+    + card("SALES TODAY", yen(s.salesToday), "last 7 days: " + yen(s.salesWeek))
+    + '</div>';
+}
 function renderRestaurantOrders(j){
+  var sumEl = $("restaurantSummary");
+  if (sumEl) sumEl.innerHTML = restaurantSummaryHtml(j.restaurant);
   $("restaurantResult").innerHTML =
     restaurantSectionHtml("🍽 Restaurant orders & reservations", j.restaurant) +
     restaurantSectionHtml("🛒 Supershop orders", j.supershop);
@@ -2554,9 +2639,40 @@ function showTab(name){
       && typeof loadVisitors === "function") loadVisitors();
   if (name === "restaurant" && typeof loadRestaurantOrders === "function")
     loadRestaurantOrders();
+  syncSectionUi(name);
 }
 document.querySelectorAll("[data-tab-btn]").forEach(function(b){
   b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab-btn")); });
+});
+
+/* ---------- two big sections: Supershop / Restaurant ----------
+   Supershop = the existing tab bar + pages. Restaurant = the
+   restaurant orders/reservations page (its tab button moved up
+   into the section bar). showTab() stays the single switch:
+   syncSectionUi mirrors whichever page is showing, so saved-tab
+   restore and every existing showTab call keep working. Default
+   on load is Supershop (products) unless a tab was saved. */
+var SECTION_KEY = "madina_admin_section";
+var currentSection = "supershop";
+var lastShopTab = "products";
+function syncSectionUi(tabName){
+  if (tabName !== "restaurant") lastShopTab = tabName;
+  currentSection = tabName === "restaurant" ? "restaurant" : "supershop";
+  try { localStorage.setItem(SECTION_KEY, currentSection); } catch (e) {}
+  document.querySelectorAll("[data-section-btn]").forEach(function(b){
+    var on = b.getAttribute("data-section-btn") === currentSection;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  var bar = $("tabBar");
+  if (bar) bar.hidden = currentSection === "restaurant";
+}
+function showSection(sec){
+  if (sec === "restaurant") showTab("restaurant");
+  else showTab(lastShopTab || "products");
+}
+document.querySelectorAll("[data-section-btn]").forEach(function(b){
+  b.addEventListener("click", function(){ showSection(b.getAttribute("data-section-btn")); });
 });
 
 /* ---------- token notice (top of page, only when no token is saved) ---------- */
