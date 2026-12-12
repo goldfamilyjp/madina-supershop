@@ -2290,8 +2290,25 @@ function restaurantSummaryHtml(data){
 function renderRestaurantOrders(j){
   var sumEl = $("restaurantSummary");
   if (sumEl) sumEl.innerHTML = restaurantSummaryHtml(j.restaurant);
+  var data = j.restaurant || {};
+  var headers = data.headers || [];
+  var orders = [], reservations = [], others = [];
+  (data.rows || []).forEach(function(row){
+    var text = (row || []).map(function(c){ return String(c == null ? "" : c); }).join(" ");
+    if (/予約リクエスト|RESERVATION/.test(text)) reservations.push(row);
+    else if (/レストラン注文/.test(text)) orders.push(row);
+    else others.push(row);
+  });
+  function section(icon, title, rows, color){
+    var html = '<h3 style="font-size:1.6rem;margin:28px 0 6px;padding:10px 14px;border-radius:12px;background:' + color + ';color:#fff">' + icon + ' ' + title + ' (' + rows.length + ')</h3>';
+    if (!rows.length) return html + '<p class="hint">No entries yet.</p>';
+    rows.forEach(function(row){ html += restaurantCardHtml(headers, row); });
+    return html;
+  }
   $("restaurantResult").innerHTML =
-    restaurantSectionHtml("🍽 Restaurant orders & reservations", j.restaurant);
+    section("🍽", "ORDERS", orders, "#1a7f37")
+    + section("📅", "RESERVATIONS", reservations, "#7b2d8b")
+; /* halal-food/supershop rows hidden here */
 }
 function loadRestaurantOrders(){
   if (restaurantLoading) return;
