@@ -455,7 +455,7 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
   <!-- ===== Restaurant orders + reservations (order sheet, via Apps Script) ===== -->
   <section class="panel" id="restaurantPanel">
     <h2>🍽 Restaurant Orders</h2>
-    <p class="hint">Restaurant orders and <strong>reservation requests</strong> from the menu site, newest first — separate from Supershop orders below. No Google login needed: your saved admin password on this device is used.</p>
+    <p class="hint">Restaurant orders and <strong>reservation requests</strong> from the menu site, newest first. No Google login needed: your saved admin password on this device is used.</p>
     <div id="restaurantSummary"></div>
     <button type="button" class="big-btn gold" id="restaurantLoadBtn">↻ Refresh list</button>
     <div class="msg" id="restaurantMsg"></div>
@@ -2290,8 +2290,7 @@ function renderRestaurantOrders(j){
   var sumEl = $("restaurantSummary");
   if (sumEl) sumEl.innerHTML = restaurantSummaryHtml(j.restaurant);
   $("restaurantResult").innerHTML =
-    restaurantSectionHtml("🍽 Restaurant orders & reservations", j.restaurant) +
-    restaurantSectionHtml("🛒 Supershop orders", j.supershop);
+    restaurantSectionHtml("🍽 Restaurant orders & reservations", j.restaurant);
 }
 function loadRestaurantOrders(){
   if (restaurantLoading) return;
