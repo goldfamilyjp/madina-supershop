@@ -217,6 +217,7 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
   <nav class="tabbar" id="tabBar">
     <button type="button" class="tab-btn" data-tab-btn="products">📦 Products</button>
     <button type="button" class="tab-btn" data-tab-btn="orders">🧾 Orders</button>
+    <button type="button" class="tab-btn" data-tab-btn="restaurant">🍽 Restaurant Orders</button>
     <button type="button" class="tab-btn" data-tab-btn="customers">👥 Customers</button>
     <button type="button" class="tab-btn" data-tab-btn="quickpoints">⚡ Quick Points</button>
     <button type="button" class="tab-btn" data-tab-btn="points">🪙 Points</button>
@@ -441,6 +442,17 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
     <a class="big-btn gold" style="text-align:center; text-decoration:none;" href="https://docs.google.com/spreadsheets/d/1NYooZTu01gP6cmp5k8we60Uhz4KKhgU4993zGIgt5Hw/edit" target="_blank" rel="noopener">📋 Open orders sheet</a>
   </section>
   </div><!-- /tabpage orders -->
+
+  <div data-tabpage="restaurant" hidden>
+  <!-- ===== Restaurant orders + reservations (order sheet, via Apps Script) ===== -->
+  <section class="panel" id="restaurantPanel">
+    <h2>🍽 Restaurant Orders</h2>
+    <p class="hint">Restaurant orders and <strong>reservation requests</strong> from the menu site, newest first — separate from Supershop orders below. No Google login needed: your saved admin password on this device is used.</p>
+    <button type="button" class="big-btn gold" id="restaurantLoadBtn">↻ Refresh list</button>
+    <div class="msg" id="restaurantMsg"></div>
+    <div id="restaurantResult"></div>
+  </section>
+  </div><!-- /tabpage restaurant -->
 
   <div data-tabpage="customers" hidden>
   <!-- ===== Customers (from the spreadsheet's "Customers" tab, via the Apps Script) ===== -->
@@ -2163,6 +2175,69 @@ function loadVisitors(){
 }
 $("visitorsLoadBtn").addEventListener("click", loadVisitors);
 
+
+/* ---------- 🍽 Restaurant Orders ----------
+   POSTs { action:"orders_list", password } (the password saved on this
+   device at login) to the same Apps Script endpoint as every other
+   admin call. The script verifies the password server-side and returns
+   the latest form-tab rows (restaurant orders + reservations) and the
+   latest Orders-tab rows (Supershop), newest first. Read-only. */
+var restaurantLoading = false;
+function restaurantCardHtml(headers, row){
+  var html = '<div style="border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fff">';
+  row.forEach(function(cell, i){
+    var v = String(cell == null ? "" : cell).trim();
+    if (!v) return;
+    var h = headers[i] || "";
+    if (i === 0) html += '<div style="font-size:1rem;color:#666">' + esc(v) + '</div>';
+    else if (i === 1) html += '<div style="font-size:1.25rem;font-weight:700;white-space:pre-wrap;margin:6px 0">' + esc(v) + '</div>';
+    else html += '<div style="font-size:1.1rem;margin:3px 0">' +
+      (h ? '<strong>' + esc(h) + ':</strong> ' : '') + esc(v) + '</div>';
+  });
+  return html + '</div>';
+}
+function restaurantSectionHtml(title, data){
+  var html = '<h3 style="font-size:1.4rem;margin:22px 0 4px">' + esc(title) + '</h3>';
+  if (!data || !Array.isArray(data.rows) || !data.rows.length)
+    return html + '<p class="hint">No entries yet.</p>';
+  data.rows.forEach(function(row){ html += restaurantCardHtml(data.headers || [], row); });
+  return html;
+}
+function renderRestaurantOrders(j){
+  $("restaurantResult").innerHTML =
+    restaurantSectionHtml("🍽 Restaurant orders & reservations", j.restaurant) +
+    restaurantSectionHtml("🛒 Supershop orders", j.supershop);
+}
+function loadRestaurantOrders(){
+  if (restaurantLoading) return;
+  var pw = adminPw();
+  if (!pw){
+    showMsg($("restaurantMsg"),
+      "Please log in first: ⚙️ Setup tab → password login. After that, this list opens without Google login.", "err");
+    return;
+  }
+  restaurantLoading = true;
+  var btn = $("restaurantLoadBtn"); btn.disabled = true;
+  showMsg($("restaurantMsg"), "Loading restaurant orders…", "info");
+  adminApiPost({ action: "orders_list", password: pw }, 30000)
+    .then(function(j){
+      if (j && j.ok === true){
+        renderRestaurantOrders(j);
+        showMsg($("restaurantMsg"), "✅ Loaded — newest first.", "ok");
+      } else if (j && j.error === "unknown action"){
+        showMsg($("restaurantMsg"),
+          "This list is not switched on yet — the server script update (orders_list) still needs deploying.", "err");
+      } else {
+        showMsg($("restaurantMsg"), adminErrText(j), "err");
+      }
+    })
+    .catch(function(err){
+      showMsg($("restaurantMsg"), "Could not load — check internet and tap Refresh.", "err");
+    })
+    .finally(function(){ restaurantLoading = false; btn.disabled = false; });
+}
+$("restaurantLoadBtn").addEventListener("click", loadRestaurantOrders);
+
 /* ---------- 👥 Customers ----------
    Asks the same Apps Script endpoint (the one the sales report and the
    photo reader use) for action "customers": the script reads the
@@ -2458,7 +2533,7 @@ function openFirstCustMatch(){
 }
 
 /* ---------- tabs: one section at a time ---------- */
-var ADMIN_TABS = ["products", "orders", "customers", "quickpoints", "points", "sales", "news", "coupons", "templates", "setup"];
+var ADMIN_TABS = ["products", "orders", "restaurant", "customers", "quickpoints", "points", "sales", "news", "coupons", "templates", "setup"];
 var TAB_KEY = "madina_admin_tab";
 var currentTab = "products";
 function showTab(name){
@@ -2477,6 +2552,8 @@ function showTab(name){
      the Sales tab is opened (its button can refresh them afterwards). */
   if (name === "sales" && !visitorsLoaded && !visitorsLoading
       && typeof loadVisitors === "function") loadVisitors();
+  if (name === "restaurant" && typeof loadRestaurantOrders === "function")
+    loadRestaurantOrders();
 }
 document.querySelectorAll("[data-tab-btn]").forEach(function(b){
   b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab-btn")); });
