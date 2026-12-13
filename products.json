@@ -5,6 +5,10 @@
       "butter-chicken": {
         "price": 790,
         "badge": "⏰ TIME SALE"
+      },
+      "chicken-tikka-masala": {
+        "price": 200,
+        "badge": "⏰ TIME SALE"
       }
     }
   },
