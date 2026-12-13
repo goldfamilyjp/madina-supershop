@@ -1,6 +1,12 @@
 {
   "categories": [
     {
+      "id": "indonesia-special",
+      "en": "Indonesia Special",
+      "jp": "インドネシア・スペシャル",
+      "icon": "🇮🇩"
+    },
+    {
       "id": "rice",
       "en": "Rice & Grains",
       "jp": "お米・穀物",
@@ -149,12 +155,6 @@
       "en": "Other",
       "jp": "その他",
       "icon": "📦"
-    },
-    {
-      "id": "indonesia-special",
-      "en": "Indonesia Special",
-      "jp": "インドネシア・スペシャル",
-      "icon": "🇮🇩"
     }
   ],
   "products": [
