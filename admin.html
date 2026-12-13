@@ -457,7 +457,12 @@ details.more summary{cursor:pointer; font-weight:700; color:var(--green-dark); p
   <section class="panel" id="restaurantPanel">
     <h2>🍽 Restaurant Orders</h2>
     <p class="hint">Restaurant orders and <strong>reservation requests</strong> from the menu site, newest first. No Google login needed: your saved admin password on this device is used.</p>
-    <div id="restaurantSummary"></div>
+    <section class="panel"><h2>⏰ Restaurant Sale</h2><p class="hint">Sale ON/OFF and discount price. Menu shows label, old price, sale price and cart uses sale price.</p>
+<label><input type="checkbox" id="saleOn" style="width:28px;height:28px"> SALE ON</label>
+<label>Butter Chicken sale price (yen)<input type="number" id="saleButter" value="790" style="font-size:24px;padding:12px;width:100%"></label>
+<label>Chicken Biryani sale price (yen)<input type="number" id="saleBiryani" value="890" style="font-size:24px;padding:12px;width:100%"></label>
+<button type="button" class="big-btn gold" id="saleSaveBtn">💾 Save Sale</button><div class="msg" id="saleMsg"></div></section>
+<div id="restaurantSummary"></div>
     <button type="button" class="big-btn gold" id="restaurantLoadBtn">↻ Refresh list</button>
     <div class="msg" id="restaurantMsg"></div>
     <div id="restaurantResult"></div>
@@ -3553,5 +3558,6 @@ renderTemplates();
   $("pcQuery").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); runPc(); } });
 })();
 </script>
+<script>document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("saleSaveBtn");if(!b)return;b.onclick=function(){extraRoot.restaurantSale={on:document.getElementById("saleOn").checked,items:{"butter-chicken":Number(document.getElementById("saleButter").value)||790,"chicken-biryani":Number(document.getElementById("saleBiryani").value)||890}};saveToGitHub().then(function(){document.getElementById("saleMsg").textContent="Saved ✓";}).catch(function(e){document.getElementById("saleMsg").textContent="Save failed: "+e.message;});};});</script>
 </body>
 </html>
