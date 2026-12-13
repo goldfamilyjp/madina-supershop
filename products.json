@@ -1,4 +1,13 @@
 {
+  "restaurantSale": {
+    "on": true,
+    "items": {
+      "butter-chicken": {
+        "price": 790,
+        "badge": "⏰ TIME SALE"
+      }
+    }
+  },
   "categories": [
     {
       "id": "indonesia-special",
