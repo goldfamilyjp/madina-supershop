@@ -20,6 +20,90 @@
       "icon": "🇮🇩"
     },
     {
+      "id": "bangladeshi",
+      "en": "🇧🇩 Bangladeshi Special",
+      "jp": "バングラデシュ特集",
+      "icon": "🇧🇩"
+    },
+    {
+      "id": "indian",
+      "en": "🇮🇳 Indian Special",
+      "jp": "インド特集",
+      "icon": "🇮🇳"
+    },
+    {
+      "id": "pakistani",
+      "en": "🇵🇰 Pakistani Special",
+      "jp": "パキスタン特集",
+      "icon": "🇵🇰"
+    },
+    {
+      "id": "sri-lankan",
+      "en": "🇱🇰 Sri Lankan Special",
+      "jp": "スリランカ特集",
+      "icon": "🇱🇰"
+    },
+    {
+      "id": "nepali",
+      "en": "🇳🇵 Nepali Special",
+      "jp": "ネパール特集",
+      "icon": "🇳🇵"
+    },
+    {
+      "id": "japanese",
+      "en": "🇯🇵 Japanese Corner",
+      "jp": "日本のコーナー",
+      "icon": "🇯🇵"
+    },
+    {
+      "id": "bbq",
+      "en": "BBQ & Grill",
+      "jp": "バーベキュー・グリル",
+      "icon": "🍖"
+    },
+    {
+      "id": "bakery",
+      "en": "Bakery & Baking",
+      "jp": "ベーカリー・製菓材料",
+      "icon": "🥖"
+    },
+    {
+      "id": "dairy",
+      "en": "Dairy & Eggs",
+      "jp": "乳製品・卵",
+      "icon": "🥛"
+    },
+    {
+      "id": "household",
+      "en": "Household Essentials",
+      "jp": "日用品・家庭用品",
+      "icon": "🧺"
+    },
+    {
+      "id": "baby",
+      "en": "Baby & Kids",
+      "jp": "ベビー・キッズ",
+      "icon": "🍼"
+    },
+    {
+      "id": "islamic",
+      "en": "Prayer & Islamic Items",
+      "jp": "礼拝・イスラム用品",
+      "icon": "🕌"
+    },
+    {
+      "id": "combo",
+      "en": "Combo Packs",
+      "jp": "お得なセット",
+      "icon": "🎁"
+    },
+    {
+      "id": "new-arrival",
+      "en": "New Arrivals",
+      "jp": "新入荷",
+      "icon": "🆕"
+    },
+    {
       "id": "rice",
       "en": "Rice & Grains",
       "jp": "お米・穀物",
