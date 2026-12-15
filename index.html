@@ -1063,7 +1063,7 @@ function renderChips(){
   vis.forEach(function(p){ productCats(p).forEach(function(c){ counts[c] = (counts[c]||0)+1; }); });
   var html = '<button type="button" class="chip' + (activeCat==="all" ? " active" : "") + '" data-cat="all"><span class="cat-icon">🛒</span><span class="chip-labels">' + stack3("All", "すべて", "Semua") + '</span><span class="cnt">' + vis.length + '</span></button>';
   CATEGORIES.forEach(function(c){
-    if (!counts[c.id]) return;
+    /* show all categories */
     html += '<button type="button" class="chip' + (activeCat===c.id ? " active" : "") + '" data-cat="' + esc(c.id) + '">' + (c.icon ? '<span class="cat-icon">' + esc(c.icon) + '</span>' : '') + '<span class="chip-labels">' + catChipLabel(c) + '</span><span class="cnt">' + counts[c.id] + '</span></button>';
   });
   chipsEl.innerHTML = html;
