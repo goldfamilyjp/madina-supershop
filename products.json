@@ -1,12 +1,7 @@
 {
   "restaurantSale": {
-    "on": true,
-    "items": {
-      "butter-chicken": {
-        "price": 870,
-        "badge": "⏰ TIME SALE"
-      }
-    }
+    "on": false,
+    "items": {}
   },
   "categories": [
     {
