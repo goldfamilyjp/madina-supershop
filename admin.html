@@ -2245,8 +2245,8 @@ $("visitorsLoadBtn").addEventListener("click", loadVisitors);
    the latest form-tab rows (restaurant orders + reservations) and the
    latest Orders-tab rows (Supershop), newest first. Read-only. */
 var restaurantLoading = false;
-function restaurantCardHtml(headers, row){
-  var html = '<div style="border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fff;color:#1d2a1d">';
+/* Deleted rows: stable normalized key (whitespace collapsed) so the localStorage hide survives reload; legacy raw key still honored. */function restRowKey(row){return (row||[]).map(function(c){return String(c==null?"":c).replace(/\s+/g," ").trim();}).join("|").slice(0,200);}function restRowDeleted(del,row){return del.indexOf(restRowKey(row))>=0||del.indexOf((row||[]).join("|").slice(0,200))>=0;}function restaurantCardHtml(headers, row){
+  var html = '<div class="rest-card" style="border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fff;color:#1d2a1d">';
   row.forEach(function(cell, i){
     var v = String(cell == null ? "" : cell).trim();
     if (!v) return;
@@ -2256,13 +2256,13 @@ function restaurantCardHtml(headers, row){
     else html += '<div style="font-size:1.1rem;margin:3px 0">' +
       (h ? '<strong>' + esc(h) + ':</strong> ' : '') + esc(v) + '</div>';
   });
-  var key=row.join("|").slice(0,200);
+  var key=restRowKey(row);
   var del=JSON.parse(localStorage.getItem("madina_deleted_rows")||"[]");
-  if(del.indexOf(key)>=0) return "";
-  html+='<button type="button" onclick="deleteRestRow(this)" data-key="'+esc(key)+'" style="margin-top:10px;background:#c62828;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:18px;font-weight:900;cursor:pointer">🗑 Delete</button>';
+  if(restRowDeleted(del,row)) return "";
+  html+='<button type="button" onclick="deleteRestRow(this)" data-key="'+encodeURIComponent(key)+'" style="margin-top:10px;background:#c62828;color:#fff;border:none;border-radius:10px;padding:12px 20px;font-size:18px;font-weight:900;cursor:pointer">🗑 Delete</button>';
   return html + '</div>';
 }
-window.deleteRestRow=function(btn){if(!confirm("Delete this entry? / 削除しますか？"))return;var k=btn.getAttribute("data-key");var del=JSON.parse(localStorage.getItem("madina_deleted_rows")||"[]");del.push(k);localStorage.setItem("madina_deleted_rows",JSON.stringify(del));btn.parentElement.remove();alert("Deleted ✓");};
+/* Double-tap delete like sale save (native confirm/alert unreliable in the installed app); remove the card only after the localStorage write reads back. */window.deleteRestRow=function(btn){if(!btn.dataset.armed){btn.dataset.armed="1";btn.textContent="⚠️ Tap again to delete / もう一度タップで削除";setTimeout(function(){btn.dataset.armed="";btn.textContent="🗑 Delete / 削除";},5000);return;}btn.dataset.armed="";var k=btn.getAttribute("data-key")||"";try{k=decodeURIComponent(k);}catch(e){}var del=[];try{del=JSON.parse(localStorage.getItem("madina_deleted_rows")||"[]");}catch(e){del=[];}if(del.indexOf(k)<0)del.push(k);try{localStorage.setItem("madina_deleted_rows",JSON.stringify(del));var saved=JSON.parse(localStorage.getItem("madina_deleted_rows")||"[]");if(saved.indexOf(k)<0)throw new Error("not saved");}catch(e){btn.textContent="⚠️ Could not save delete — try again / 保存できません";return;}var card=btn.closest?btn.closest(".rest-card"):null;if(card)card.remove();else if(btn.parentElement)btn.parentElement.remove();};
 function restaurantSectionHtml(title, data){
   var html = '<h3 style="font-size:1.4rem;margin:22px 0 4px">' + esc(title) + '</h3>';
   if (!data || !Array.isArray(data.rows) || !data.rows.length)
@@ -2301,7 +2301,7 @@ function restaurantSummary(data, todayStr){
     if (!isFinite(t)) return out;
     var weekStart = new Date(t - 6 * 86400000).toISOString().slice(0, 10);
     var _del=JSON.parse(localStorage.getItem("madina_deleted_rows")||"[]");
-    data.rows.filter(function(row){return _del.indexOf(row.join("|").slice(0,200))<0;}).forEach(function(row){
+    data.rows.filter(function(row){return !restRowDeleted(_del,row);}).forEach(function(row){
       try {
         if (!Array.isArray(row)) return;
         var d = String(row[0] == null ? "" : row[0]).slice(0, 10);
@@ -2352,7 +2352,7 @@ function renderRestaurantOrders(j){
   var headers = data.headers || [];
   var orders = [], reservations = [], others = [];
   var _del=JSON.parse(localStorage.getItem("madina_deleted_rows")||"[]");
-  (data.rows || []).filter(function(row){return _del.indexOf(row.join("|").slice(0,200))<0;}).forEach(function(row){
+  (data.rows || []).filter(function(row){return !restRowDeleted(_del,row);}).forEach(function(row){
     var text = (row || []).map(function(c){ return String(c == null ? "" : c); }).join(" ");
     if (/予約リクエスト|RESERVATION/.test(text)) reservations.push(row);
     else if (/レストラン注文/.test(text)) orders.push(row);
