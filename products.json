@@ -9,6 +9,10 @@
       "chicken-tikka-masala": {
         "price": 200,
         "badge": "⏰ TIME SALE"
+      },
+      "mutton-masala": {
+        "price": 1250,
+        "badge": "⏰ TIME SALE"
       }
     }
   },
