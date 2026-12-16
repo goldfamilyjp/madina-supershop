@@ -2289,7 +2289,8 @@ function restaurantSummary(data, todayStr){
     var t = Date.parse(todayStr + "T00:00:00Z");
     if (!isFinite(t)) return out;
     var weekStart = new Date(t - 6 * 86400000).toISOString().slice(0, 10);
-    data.rows.forEach(function(row){
+    var _del=JSON.parse(localStorage.getItem("madina_deleted_rows")||"[]");
+    data.rows.filter(function(row){return _del.indexOf(row.join("|").slice(0,200))<0;}).forEach(function(row){
       try {
         if (!Array.isArray(row)) return;
         var d = String(row[0] == null ? "" : row[0]).slice(0, 10);
