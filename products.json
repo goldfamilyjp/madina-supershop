@@ -9,6 +9,10 @@
       "chicken-tikka-masala": {
         "price": 200,
         "badge": "⏰ TIME SALE"
+      },
+      "masala-lunch": {
+        "price": 1160,
+        "badge": "⏰ TIME SALE"
       }
     }
   },
