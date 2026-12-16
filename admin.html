@@ -2246,7 +2246,7 @@ $("visitorsLoadBtn").addEventListener("click", loadVisitors);
    latest Orders-tab rows (Supershop), newest first. Read-only. */
 var restaurantLoading = false;
 function restaurantCardHtml(headers, row){
-  var html = '<div style="border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fff">';
+  var html = '<div style="border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fff;color:#1d2a1d">';
   row.forEach(function(cell, i){
     var v = String(cell == null ? "" : cell).trim();
     if (!v) return;
