@@ -2330,7 +2330,8 @@ function renderRestaurantOrders(j){
   var data = j.restaurant || {};
   var headers = data.headers || [];
   var orders = [], reservations = [], others = [];
-  (data.rows || []).forEach(function(row){
+  var _del=JSON.parse(localStorage.getItem("madina_deleted_rows")||"[]");
+  (data.rows || []).filter(function(row){return _del.indexOf(row.join("|").slice(0,200))<0;}).forEach(function(row){
     var text = (row || []).map(function(c){ return String(c == null ? "" : c); }).join(" ");
     if (/予約リクエスト|RESERVATION/.test(text)) reservations.push(row);
     else if (/レストラン注文/.test(text)) orders.push(row);
