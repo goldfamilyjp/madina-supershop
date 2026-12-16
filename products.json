@@ -1,24 +1,7 @@
 {
   "restaurantSale": {
-    "on": true,
-    "items": {
-      "butter-chicken": {
-        "price": 790,
-        "badge": "⏰ TIME SALE"
-      },
-      "chicken-tikka-masala": {
-        "price": 200,
-        "badge": "⏰ TIME SALE"
-      },
-      "mutton-masala": {
-        "price": 1250,
-        "badge": "⏰ TIME SALE"
-      },
-      "tandoori-chicken": {
-        "price": 440,
-        "badge": "⏰ TIME SALE"
-      }
-    }
+    "on": false,
+    "items": {}
   },
   "categories": [
     {
