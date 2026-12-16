@@ -1,12 +1,7 @@
 {
   "restaurantSale": {
-    "on": true,
-    "items": {
-      "mutton-curry": {
-        "price": 1070,
-        "badge": "⏰ TIME SALE"
-      }
-    }
+    "on": false,
+    "items": {}
   },
   "categories": [
     {
