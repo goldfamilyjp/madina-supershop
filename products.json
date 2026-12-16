@@ -13,6 +13,10 @@
       "mutton-masala": {
         "price": 1250,
         "badge": "⏰ TIME SALE"
+      },
+      "tandoori-chicken": {
+        "price": 500,
+        "badge": "⏰ TIME SALE"
       }
     }
   },
