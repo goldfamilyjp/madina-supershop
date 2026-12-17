@@ -50,43 +50,50 @@
       "id": "bbq",
       "en": "BBQ & Grill",
       "jp": "バーベキュー・グリル",
-      "icon": "🍖"
+      "icon": "🍖",
+      "hidden": true
     },
     {
       "id": "bakery",
       "en": "Bakery & Baking",
       "jp": "ベーカリー・製菓材料",
-      "icon": "🥖"
+      "icon": "🥖",
+      "hidden": true
     },
     {
       "id": "dairy",
       "en": "Dairy & Eggs",
       "jp": "乳製品・卵",
-      "icon": "🥛"
+      "icon": "🥛",
+      "hidden": true
     },
     {
       "id": "household",
       "en": "Household Essentials",
       "jp": "日用品・家庭用品",
-      "icon": "🧺"
+      "icon": "🧺",
+      "hidden": true
     },
     {
       "id": "baby",
       "en": "Baby & Kids",
       "jp": "ベビー・キッズ",
-      "icon": "🍼"
+      "icon": "🍼",
+      "hidden": true
     },
     {
       "id": "islamic",
       "en": "Prayer & Islamic Items",
       "jp": "礼拝・イスラム用品",
-      "icon": "🕌"
+      "icon": "🕌",
+      "hidden": true
     },
     {
       "id": "combo",
       "en": "Combo Packs",
       "jp": "お得なセット",
-      "icon": "🎁"
+      "icon": "🎁",
+      "hidden": true
     },
     {
       "id": "new-arrival",
@@ -146,7 +153,8 @@
       "id": "meat",
       "en": "Meat",
       "jp": "肉",
-      "icon": "🥩"
+      "icon": "🥩",
+      "hidden": true
     },
     {
       "id": "beef",
@@ -200,7 +208,8 @@
       "id": "vegetables",
       "en": "Fruits & Vegetables",
       "jp": "果物・野菜",
-      "icon": "🥦"
+      "icon": "🥦",
+      "hidden": true
     },
     {
       "id": "snacks",
@@ -230,7 +239,8 @@
       "id": "personal-care",
       "en": "Personal Care",
       "jp": "美容・日用品",
-      "icon": "🧴"
+      "icon": "🧴",
+      "hidden": true
     },
     {
       "id": "ramadan",
