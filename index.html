@@ -387,23 +387,8 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
   #pointsCheck{margin-top:8px;}
 }
 </style>
-<style id="pc-sidebar-fix">
-@media(min-width:1024px){
- html,body{overflow-x:hidden!important}
- .wrap{max-width:1280px;width:100%;box-sizing:border-box;display:grid;grid-template-columns:230px minmax(0,1fr);column-gap:20px;align-items:start}
- .wrap>*{grid-column:2;min-width:0;max-width:100%}
- .wrap>#chips{grid-column:1;grid-row:1/span 30;position:sticky;top:14px;align-self:start;flex-direction:column;max-height:none;overflow:visible;padding-right:6px}
- .wrap>#chips .chip{width:100%;box-sizing:border-box;justify-content:flex-start;text-align:left;border-radius:14px;white-space:normal}
- .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
- img{max-width:100%}
-}
-</style><style id="sidebar-fixed-fix">
-@media(min-width:1024px){
- .wrap{padding-left:262px!important}
- .wrap>#chips{position:fixed!important;left:max(12px,calc(50vw - 640px));top:14px;width:230px;max-height:calc(100vh - 28px);overflow:visible;z-index:50;background:#fff;border-radius:16px;padding:10px;box-shadow:0 4px 18px rgba(0,0,0,.12)}
-}
- .wrap>#chips .chip{padding:5px 8px!important;font-size:12px!important}
-</style><style id="grid4-fix">@media(min-width:1024px){.grid{grid-template-columns:repeat(4,1fr)!important}}</style><style id="sidebar-fitall-fix"> @media(min-width:1024px){  .wrap>#chips{max-height:calc(100vh - 20px)!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin}  .wrap>#chips .chip{padding:4px 8px!important;font-size:11.5px!important;line-height:1.25!important} } </style> </head>
+<link rel="stylesheet" href="upgrades-shop.css">
+</head>
 <body>
 
 <!-- 📢 News banner — the owner's announcements rotate in this gold bar -->
@@ -523,292 +508,6 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
   <div class="faq-answer" id="faqAnswer"></div>
 </div>
 
-<!-- ===== Voice assistant (pre-recorded natural-voice clips in voice/) ===== -->
-<style>
-.voice-fab{position:fixed; top:132px; right:12px; width:64px; height:64px; border-radius:50%; border:3px solid var(--gold); background:#fff; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.35); z-index:45; padding:0;}
-.voice-fab img{width:100%; height:100%; border-radius:50%; display:block; object-fit:cover;}
-.voice-fab-label{position:absolute; left:50%; transform:translateX(-50%); bottom:-9px; background:#1b7a43; color:#fff; font-size:.68rem; font-weight:800; padding:2px 9px; border-radius:999px; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.3); letter-spacing:.02em;}
-.voice-overlay{position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:80; display:none;}
-.voice-overlay.show{display:block;}
-.voice-panel{position:fixed; left:0; right:0; bottom:0; max-height:82vh; overflow-y:auto; background:#fff; border-radius:18px 18px 0 0; z-index:90; padding:14px 14px 18px; display:none;}
-.voice-panel.show{display:block;}
-@media(min-width:760px){.voice-panel{left:50%; right:auto; transform:translateX(-50%); width:640px; border-radius:18px; bottom:16px;}}
-.voice-panel h2{font-size:1.2rem; color:#7a1f1f;}
-.voice-panel .close-x{float:right; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--muted);}
-.voice-stage{position:relative; width:120px; height:120px; margin:2px auto 8px; border-radius:50%; border:3px solid var(--gold); overflow:hidden; background:#fff; box-shadow:0 4px 12px rgba(0,0,0,.25);}
-.voice-stage img,.voice-stage video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none;}
-.voice-stage .on{display:block;}
-.voice-langs{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;}
-.voice-lang{border:2px solid #7a1f1f; background:#fff; color:#7a1f1f; border-radius:999px; padding:13px 20px; font-size:1.15rem; font-weight:700; cursor:pointer; min-height:56px;}
-.voice-lang.active{background:#7a1f1f; color:#fff;}
-.voice-mic{display:block; width:96px; height:96px; margin:10px auto; border-radius:50%; border:3px solid var(--gold); background:#7a1f1f; color:#fff; font-size:2.4rem; cursor:pointer; box-shadow:0 6px 16px rgba(0,0,0,.3);}
-.voice-mic.listening{background:#c62828; animation:voicepulse 1.1s infinite;}
-@keyframes voicepulse{0%{transform:scale(1)}50%{transform:scale(1.07)}100%{transform:scale(1)}}
-.voice-note{text-align:center; color:var(--muted); font-size:1.05rem; margin:6px 0 12px;}
-.voice-heard{background:#f4f4f4; border-radius:12px; padding:12px 14px; font-size:1.15rem; font-weight:600; display:none; margin-bottom:12px;}
-.voice-heard.show{display:block;}
-.voice-chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;}
-.voice-chip{border:2px solid var(--green); background:#eafaf1; color:#064d29; border-radius:999px; padding:14px 18px; font-size:1.15rem; font-weight:700; cursor:pointer; line-height:1.35; min-height:56px;}
-.voice-answer{background:var(--gold-soft); border-radius:12px; padding:16px; font-size:1.2rem; font-weight:600; line-height:1.55; display:none;}
-.voice-answer.show{display:block;}
-.voice-row{display:flex; gap:8px; margin-top:10px;}
-.voice-row input{flex:1; font-size:1.15rem; padding:14px; border:2px solid var(--green); border-radius:12px; min-height:56px;}
-.voice-row button{background:var(--green); color:#fff; border:none; border-radius:12px; padding:14px 24px; font-size:1.15rem; font-weight:700; cursor:pointer; min-height:56px;}
-.voice-stop{background:#555 !important;}
-</style>
-<button type="button" class="voice-fab" id="voiceOpenBtn" aria-label="Voice assistant ボイス案内 / Asisten suara"><img src="support-avatar.png" alt="Customer support"><span class="voice-fab-label">Ask me</span></button>
-<div class="voice-overlay" id="voiceOverlay"></div>
-<div class="voice-panel" id="voicePanel" aria-label="Voice assistant">
-  <button type="button" class="close-x" id="voiceCloseBtn" aria-label="Close">×</button>
-  <h2>🎤 Voice Assistant <span style="font-size:.85em">/ ボイス案内 / Asisten Suara / বাংলা</span></h2>
-  <div class="voice-stage" id="voiceStage" aria-hidden="true">
-    <img id="voiceStageImg" class="on" src="support-avatar.png" alt="">
-    <video id="voiceVidSalam" src="deploy-assets/avatar-salam.mp4" poster="support-avatar.png" muted playsinline preload="metadata"></video>
-    <video id="voiceVidTalk" src="deploy-assets/avatar-talking.mp4" poster="support-avatar.png" muted playsinline loop preload="metadata"></video>
-    <video id="voiceVidBye" src="deploy-assets/avatar-bye.mp4" poster="support-avatar.png" muted playsinline preload="metadata"></video>
-  </div>
-  <div class="voice-langs" id="voiceLangs">
-    <button type="button" class="voice-lang active" data-vlang="auto">Auto</button>
-    <button type="button" class="voice-lang" data-vlang="en">English</button>
-    <button type="button" class="voice-lang" data-vlang="ja">日本語</button>
-    <button type="button" class="voice-lang" data-vlang="id">Indonesia</button>
-    <button type="button" class="voice-lang" data-vlang="bn">বাংলা</button>
-  </div>
-  <div class="voice-row">
-    <input type="text" id="voiceTextInput" placeholder="Type a question… / 質問を入力 / Ketik pertanyaan…" autocomplete="off">
-    <button type="button" id="voiceAskBtn">Ask</button>
-    <button type="button" class="voice-stop" id="voiceStopBtn">Stop</button>
-  </div>
-  <button type="button" class="voice-mic" id="voiceMicBtn" aria-label="Tap and speak">🎤</button>
-  <p class="voice-note" id="voiceNote">Tap the microphone and ask — or tap a question below.<br>マイクを押して話しかけてください。下の質問でもOKです。<br>Tekan mikrofon dan bicara — atau tekan pertanyaan di bawah.<br>মাইকে চাপ দিয়ে বলুন — অথবা নিচের প্রশ্নে চাপ দিন।</p>
-  <div class="voice-heard" id="voiceHeard"></div>
-  <div class="voice-chips" id="voiceChips"></div>
-  <div class="voice-answer" id="voiceAnswer"></div>
-  <audio id="voiceAudio" preload="none"></audio>
-</div>
-<script>
-(function(){
-  "use strict";
-  var LANGS = ["en","ja","id","bn"];
-  var REC_LANG = { en:"en-US", ja:"ja-JP", id:"id-ID", bn:"bn-BD" };
-  var state = { lang:"auto", manifest:null, greeted:false };
-  var $ = function(id){ return document.getElementById(id); };
-  var panel=$("voicePanel"), overlay=$("voiceOverlay"), audio=$("voiceAudio");
-
-  function openPanel(){
-    panel.classList.add("show"); overlay.classList.add("show");
-    if(!state.greeted){ state.greeted=true; speak("greet", state.lang==="auto"?"en":state.lang); }
-  }
-  function closePanel(){ panel.classList.remove("show"); overlay.classList.remove("show"); stopAudio(); }
-  $("voiceOpenBtn").addEventListener("click", openPanel);
-  $("voiceCloseBtn").addEventListener("click", closeWithBye);
-  overlay.addEventListener("click", closePanel);
-
-  $("voiceLangs").querySelectorAll("[data-vlang]").forEach(function(b){
-    b.addEventListener("click", function(){
-      state.lang = this.getAttribute("data-vlang");
-      $("voiceLangs").querySelectorAll(".voice-lang").forEach(function(x){ x.classList.remove("active"); });
-      this.classList.add("active");
-      renderChips();
-    });
-  });
-
-  /* ---- manifest: key -> {lang: {file, text}} ; falls back to naming convention ---- */
-  function clipFile(key, lang){
-    if(state.manifest && state.manifest.clips && state.manifest.clips[key] && state.manifest.clips[key][lang])
-      return "voice/" + state.manifest.clips[key][lang].file;
-    return "voice/" + key + "-" + lang + ".mp3";
-  }
-  function clipText(key, lang){
-    if(state.manifest && state.manifest.clips && state.manifest.clips[key] && state.manifest.clips[key][lang])
-      return state.manifest.clips[key][lang].text;
-    return null;
-  }
-  fetch("voice/manifest.json", { cache:"no-store" }).then(function(r){ return r.json(); })
-    .then(function(m){ state.manifest = m; }).catch(function(){ state.manifest = null; });
-
-  /* ---- animated avatar stage: salam on greeting, talking loop during answers, bye on close.
-         Any video failure falls back silently to the static avatar image. ---- */
-  var stageImg=$("voiceStageImg"), vidSalam=$("voiceVidSalam"), vidTalk=$("voiceVidTalk"), vidBye=$("voiceVidBye");
-  var vidBroken={ salam:false, talking:false, bye:false };
-  var speakMode="talking", byeClosing=false, byeTimer=null;
-  function stageShow(which){
-    var map={ salam:vidSalam, talking:vidTalk, bye:vidBye };
-    var target = map[which] || null;
-    if(target && vidBroken[which]) target=null;
-    [vidSalam,vidTalk,vidBye].forEach(function(v){
-      if(v===target){ v.classList.add("on"); }
-      else { v.classList.remove("on"); try{ v.pause(); }catch(e){} }
-    });
-    if(target){
-      stageImg.classList.remove("on");
-      if(which!=="talking" || target.paused){ try{ target.currentTime=0; }catch(e){} }
-      var pr=target.play();
-      if(pr && pr.catch) pr.catch(function(){ stageShow("static"); });
-    } else {
-      stageImg.classList.add("on");
-    }
-  }
-  [["salam",vidSalam],["talking",vidTalk],["bye",vidBye]].forEach(function(pair){
-    pair[1].addEventListener("error", function(){
-      vidBroken[pair[0]]=true;
-      if(pair[1].classList.contains("on")) stageShow("static");
-    }, true);
-  });
-  audio.addEventListener("playing", function(){ stageShow(speakMode); });
-  audio.addEventListener("ended", function(){ stageShow("static"); });
-  audio.addEventListener("pause", function(){ if(!byeClosing) stageShow("static"); });
-  vidBye.addEventListener("ended", function(){ if(byeClosing) finishByeClose(); });
-  function finishByeClose(){
-    if(byeTimer){ clearTimeout(byeTimer); byeTimer=null; }
-    byeClosing=false;
-    closePanel();
-  }
-  function closeWithBye(){
-    if(byeClosing) return;
-    if(vidBroken.bye){ closePanel(); return; }
-    byeClosing=true;
-    stopAudio();
-    stageShow("bye");
-    if(!vidBye.classList.contains("on")){ finishByeClose(); return; }
-    byeTimer=setTimeout(finishByeClose, 2500);
-  }
-
-  function stopAudio(){ try{ audio.pause(); audio.currentTime=0; }catch(e){} if(window.speechSynthesis) speechSynthesis.cancel(); stageShow("static"); }
-  $("voiceStopBtn").addEventListener("click", stopAudio);
-
-  function showAnswer(text){
-    var el=$("voiceAnswer"); el.textContent=text; el.classList.add("show");
-  }
-  function speak(key, lang){
-    stopAudio();
-    speakMode = (key==="greet") ? "salam" : "talking";
-    var text = clipText(key, lang);
-    if(text) showAnswer(text);
-    audio.src = clipFile(key, lang);
-    var fell=false;
-    audio.onerror = function(){ if(!fell){ fell=true; synthFallback(key, lang); } };
-    var p = audio.play();
-    if(p && p.catch) p.catch(function(){ if(!fell){ fell=true; synthFallback(key, lang); } });
-  }
-  function synthFallback(key, lang){
-    var text = clipText(key, lang);
-    if(!text || !window.speechSynthesis) return;
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = REC_LANG[lang] || "en-US";
-    u.onstart = function(){ stageShow(speakMode); };
-    u.onend = function(){ stageShow("static"); };
-    u.onerror = function(){ stageShow("static"); };
-    speechSynthesis.speak(u);
-  }
-
-  /* ---- language detection from the question text ---- */
-  function detectLang(text){
-    if(/[\u0980-\u09FF]/.test(text)) return "bn";
-    if(/[぀-ヿ一-鿿]/.test(text)) return "ja";
-    if(/(berapa|harga|ongkir|ongkos|kirim|bayar|halal|kurma|pesan|toko|buka|poin|kupon|alamat|telepon|berapa lama)/i.test(text)) return "id";
-    return "en";
-  }
-
-  /* ---- keyword matching over the same product / FAQ data the page uses ---- */
-  var FAQ_KEYS = [
-    { key:"faq-delivery",    words:["delivery fee","shipping","postage","送料","ongkir","ongkos kirim","delivery cost","ডেলিভারি খরচ","কুরিয়ার খরচ","পাঠানোর খরচ","ডেলিভারি চার্জ"] },
-    { key:"faq-delivery_time", words:["how long","arrive","何日","届く","berapa lama","sampai","কত দিন","কতদিন","পৌঁছাতে কত","কবে পৌঁছাবে"] },
-    { key:"faq-payment",     words:["payment","pay","支払","bayar","cod","transfer","পেমেন্ট","পরিশোধ","টাকা দেব","ক্যাশ অন ডেলিভারি"] },
-    { key:"faq-points",      words:["point","ポイント","poin","পয়েন্ট"] },
-    { key:"faq-hours",       words:["hour","open","close","営業時間","何時","jam buka","buka jam","কখন খোলে","কয়টায় খোলে","খোলার সময়","কখন বন্ধ","খোলা থাকে"] },
-    { key:"faq-address",     words:["address","where","住所","場所","alamat","dimana","di mana","ঠিকানা","কোথায়","দোকান কোথায়"] },
-    { key:"faq-halal",       words:["halal","ハラール","ハラル","হালাল"] },
-    { key:"faq-order",       words:["order","注文","pesan","memesan","buy","অর্ডার","কিনতে চাই","কীভাবে কিনব","কিভাবে কিনব"] },
-    { key:"faq-coupon",      words:["coupon","discount","クーポン","割引","kupon","diskon","কুপন","ছাড়","ডিসকাউন্ট"] },
-    { key:"faq-contact",     words:["phone","call","contact","電話","連絡","telepon","hubungi","ফোন নম্বর","যোগাযোগ","ফোন","কল করব"] }
-  ];
-  function norm(s){ return (s||"").toLowerCase().replace(/\s+/g," "); }
-  var BN_ALIASES = {
-    0:["ভুজিয়া","সেভ"], 1:["খাট্টা"], 2:["আটা","চাক্কি"], 3:["চাপাতি","চাপাটি"],
-    4:["রুটি"], 5:["পরোটা","পরাটা"], 6:["পনির"], 7:["রসগোল্লা"],
-    8:["তেঁতুল"], 9:["আমের জুস","আমের রস","ম্যাংগো"], 10:["পাপড়ি"],
-    11:["খেজুর"], 12:["চানাচুর"],
-    13:["ইন্দোমি"], 14:["ইন্দোমি","সোতো"], 15:["ইন্দোমি","পেদাস","ঝাল"], 16:["ইন্দোমি","চিকেন"]
-  };
-  function matchProduct(text){
-    var t = norm(text), best=null, bestScore=0;
-    var list = (typeof PRODUCTS!=="undefined") ? PRODUCTS : [];
-    list.forEach(function(p, i){
-      if(p.active===false) return;
-      var name = norm(p.en||"");
-      var tokens = name.split(/[^a-z0-9]+/).filter(function(w){ return w.length>=3; });
-      var score=0;
-      tokens.forEach(function(w){ if(t.indexOf(w)>=0) score++; });
-      (BN_ALIASES[i]||[]).forEach(function(w){ if(t.indexOf(w)>=0) score+=2; });
-      if(name && t.indexOf(name)>=0) score+=3;
-      if(score>bestScore){ bestScore=score; best={ idx:i, key:"product-"+("0"+i).slice(-2) }; }
-    });
-    return bestScore>0 ? best : null;
-  }
-  function matchFaq(text){
-    var t = norm(text);
-    for(var i=0;i<FAQ_KEYS.length;i++){
-      for(var j=0;j<FAQ_KEYS[i].words.length;j++){
-        if(t.indexOf(norm(FAQ_KEYS[i].words[j]))>=0) return FAQ_KEYS[i].key;
-      }
-    }
-    return null;
-  }
-  function answer(rawText){
-    if(!rawText) return;
-    var heard=$("voiceHeard"); heard.textContent="🎤 "+rawText; heard.classList.add("show");
-    var lang = state.lang==="auto" ? detectLang(rawText) : state.lang;
-    var prod = matchProduct(rawText);
-    if(prod){ speak(prod.key, lang); return; }
-    var faq = matchFaq(rawText);
-    if(faq){ speak(faq, lang); return; }
-    speak("fallback", lang);
-  }
-
-  /* ---- sample question chips ---- */
-  var CHIPS = {
-    auto:["How much is the atta?","アタはいくらですか？","Berapa ongkir?","Is it halal?","Ada kurma?","営業時間は？","আটার দাম কত?","Booking / contact phone?"],
-    en:["How much is the atta?","How much is delivery?","Is it halal?","What are the shop hours?","How do I order?","Do you have dates?","Booking / contact phone?"],
-    ja:["アタはいくらですか？","送料はいくら？","ハラールですか？","営業時間は？","注文方法は？","デーツはありますか？","ご予約・連絡先の電話は？"],
-    id:["Berapa harga atta?","Berapa ongkir?","Apakah halal?","Jam buka toko?","Cara memesan?","Ada kurma?","Nomor telepon untuk reservasi?"],
-    bn:["আটার দাম কত?","ডেলিভারি খরচ কত?","সব হালাল তো?","দোকান কখন খোলে?","খেজুর আছে?","অর্ডার করব কীভাবে?","বুকিং / যোগাযোগের ফোন নম্বর?"]
-  };
-  function renderChips(){
-    var el=$("voiceChips"); el.innerHTML="";
-    (CHIPS[state.lang]||CHIPS.auto).forEach(function(q){
-      var b=document.createElement("button"); b.type="button"; b.className="voice-chip"; b.textContent=q;
-      b.addEventListener("click", function(){ answer(q); });
-      el.appendChild(b);
-    });
-  }
-  renderChips();
-
-  $("voiceAskBtn").addEventListener("click", function(){ answer($("voiceTextInput").value.trim()); });
-  $("voiceTextInput").addEventListener("keydown", function(e){ if(e.key==="Enter") answer(this.value.trim()); });
-
-  /* ---- microphone (where the browser allows it) ---- */
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var rec=null;
-  if(!SR){
-    $("voiceNote").innerHTML = "Voice hearing is not available in this browser — please tap a question or type below.<br>このブラウザでは音声入力が使えません。下の質問をタップするか、入力してください。<br>Suara tidak tersedia di browser ini — tekan pertanyaan atau ketik di bawah.<br>এই ব্রাউজারে ভয়েস শোনা যাচ্ছে না — নিচের প্রশ্নে চাপ দিন বা লিখুন।";
-  } else {
-    $("voiceMicBtn").addEventListener("click", function(){
-      if(rec){ try{ rec.stop(); }catch(e){} return; }
-      rec = new SR();
-      rec.lang = REC_LANG[state.lang==="auto"?"en":state.lang];
-      rec.interimResults=false;
-      var btn=$("voiceMicBtn");
-      rec.onresult=function(ev){ var txt=ev.results[0][0].transcript||""; answer(txt); };
-      rec.onend=function(){ rec=null; btn.classList.remove("listening"); };
-      rec.onerror=function(){ rec=null; btn.classList.remove("listening"); };
-      btn.classList.add("listening");
-      try{ rec.start(); }catch(e){ rec=null; btn.classList.remove("listening"); }
-    });
-  }
-})();
-</script>
-
 <!-- cart bar -->
 <div class="cartbar" id="cartbar" hidden>
   <div class="cb-info"><strong id="cbQty">0</strong> 点 items / barang ・ <strong id="cbTotal">¥0</strong></div>
@@ -865,6 +564,8 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:22px 10px
     <div class="points-bal-card" id="checkoutPointsLine" hidden></div>
     <label class="flabel" for="fPointsUse"><span class="en">Points to use (optional)</span><span class="jp">使うポイント（任意）</span><span class="idn">Poin yang dipakai (opsional)</span></label>
     <input type="number" id="fPointsUse" min="0" step="1" inputmode="numeric" placeholder="例：200 e.g. 200">
+    <label class="flabel" for="fPointsPin"><span class="en">Points PIN (4 digits, required to use points)</span><span class="jp">ポイントPIN（4桁・ポイント利用時必須）</span><span class="idn">PIN poin (4 digit, wajib untuk memakai poin)</span></label>
+    <input type="password" id="fPointsPin" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="PIN 4桁 / 4-digit PIN">
     <p class="addr-warn" id="pointsUseWarn" hidden><span class="en">That is more points than your available balance — the shop will confirm. To order anyway, press Confirm Order once more.</span><span class="jp">使うポイントが残高を超えています — 店舗で残高を確認します。このまま注文する場合は、もう一度「注文を確定する」を押してください。</span><span class="idn">Poin melebihi saldo tersedia — toko akan memeriksa. Untuk tetap memesan, tekan Konfirmasi Pesanan sekali lagi.</span></p>
     <p class="addr-warn" id="phoneWarn" hidden><span class="en">This phone number looks incorrect — please check it</span><span class="jp">電話番号の形式が正しくないようです — 確認してください</span><span class="idn">Nomor telepon tampaknya tidak valid — silakan periksa kembali</span></p>
     <label class="flabel" for="fName"><span class="en">Name<span class="req">*</span></span><span class="jp">お名前</span><span class="idn">Nama</span></label>
@@ -1062,9 +763,9 @@ function renderChips(){
   var counts = {};
   vis.forEach(function(p){ productCats(p).forEach(function(c){ counts[c] = (counts[c]||0)+1; }); });
   var html = '<button type="button" class="chip' + (activeCat==="all" ? " active" : "") + '" data-cat="all"><span class="cat-icon">🛒</span><span class="chip-labels">' + stack3("All", "すべて", "Semua") + '</span><span class="cnt">' + vis.length + '</span></button>';
-  CATEGORIES.forEach(function(c){ if(c.hidden) return;
+  CATEGORIES.forEach(function(c){
     if (!counts[c.id]) return;
-    html += '<button type="button" class="chip' + (activeCat===c.id ? " active" : "") + '" data-cat="' + esc(c.id) + '">' + (c.icon ? '<span class="cat-icon">' + esc(c.icon) + '</span>' : '') + '<span class="chip-labels">' + catChipLabel(c) + '</span><span class="cnt">' + (counts[c.id]||0) + '</span></button>';
+    html += '<button type="button" class="chip' + (activeCat===c.id ? " active" : "") + '" data-cat="' + esc(c.id) + '">' + (c.icon ? '<span class="cat-icon">' + esc(c.icon) + '</span>' : '') + '<span class="chip-labels">' + catChipLabel(c) + '</span><span class="cnt">' + counts[c.id] + '</span></button>';
   });
   chipsEl.innerHTML = html;
   var btns = chipsEl.querySelectorAll(".chip");
@@ -2367,7 +2068,8 @@ function pointsRequest(){
   var useEl = document.getElementById("fPointsUse");
   var use = parseInt(useEl && useEl.value, 10);
   if (isNaN(use) || use < 0) use = 0;
-  return { phone: phEl ? phEl.value.trim() : "", use: use };
+  var pinEl = document.getElementById("fPointsPin");
+  return { phone: phEl ? phEl.value.trim() : "", use: use, pin: pinEl ? pinEl.value.trim() : "" };
 }
 function pointsLine(phone){
   var pr = pointsRequest();
@@ -2616,7 +2318,7 @@ function buildOrderPayload(f){
     subtotal: st, discount: disc, couponCode: appliedCoupon ? appliedCoupon.code : "",
     taxRate: TAX_RATE, tax: tax, courierFee: fee,
     total: st - disc + tax + fee,
-    pointsUse: pr.use, pointsUsed: pr.use, pointsPhone: pr.phone,
+    pointsUse: pr.use, pointsUsed: pr.use, pointsPhone: pr.phone, pointsPin: pr.pin,
     dateTime: new Date().toISOString()
   };
 }
@@ -2697,6 +2399,11 @@ document.getElementById("orderForm").addEventListener("submit", function(e){
   if (isDelivery && !addrWarnOk && (!/\d/.test(fieldVal("fStreet")) || f.address.length < 12)){
     var aw = document.getElementById("addrWarn");
     aw.hidden = false; addrWarnOk = true; softBlocked = true; if (!firstWarn) firstWarn = aw;
+  }
+  var prPin = pointsRequest();
+  if (prPin.use > 0 && !/^\d{4}$/.test(prPin.pin)){
+    showError('<span class="en">Please enter your 4-digit points PIN to use points.</span><span class="jp">ポイントを使うには4桁のPINをご入力ください。</span><span class="idn">Masukkan PIN poin 4 digit untuk memakai poin.</span>');
+    document.getElementById("fPointsPin").scrollIntoView({ block: "center" }); return;
   }
   if (!pointsUseWarnOk && pointsUseExceeds()){
     var uw = document.getElementById("pointsUseWarn");
@@ -2946,5 +2653,7 @@ if ("serviceWorker" in navigator) {
   if (isStandaloneApp()) hideInstallButton();
 })();
 </script>
+<script src="upgrades-sync.js" defer></script>
+<script src="upgrades-shop.js" defer></script>
 </body>
 </html>
