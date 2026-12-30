@@ -1896,18 +1896,15 @@ function pointsMaturesText(iso){
    pointsMaturesText() result for the earliest pending earn, or null. */
 function pointsBalCardHtml(avail, pending, mt){
   var h = '<div class="pbc-stats">'
-    + '<div class="pbc-stat total"><div class="pbc-stat-label">' + stack3("Total points", "合計ポイント", "Total poin") + '</div>'     + '<div class="pbc-stat-num">' + (avail + pending) + ' pt</div></div>'     + '<div class="pbc-stat matured"><div class="pbc-stat-label">' + stack3("Matured points", "成熟ポイント", "Poin matang") + '</div>'     + '<div class="pbc-stat-num">' + avail + ' pt</div></div>'     + '<div class="pbc-stat avail"><div class="pbc-stat-label">' + stack3("Usable points", "利用可能ポイント", "Poin tersedia") + '</div>'
-    + '<div class="pbc-stat-num">' + avail + ' pt</div>'
+    + '<div class="pbc-stat total"><div class="pbc-stat-label">' + stack3("Total points", "合計ポイント", "Total poin") + '</div>'     + '<div class="pbc-stat-num">' + (avail + pending) + ' pt</div></div>'     + '<div class="pbc-stat avail"><div class="pbc-stat-label">' + stack3("Usable points (matured)", "利用可能ポイント（成熟）", "Poin tersedia") + '</div>'     + '<div class="pbc-stat-num">' + avail + ' pt</div>'    
+    
     + '<div class="pbc-stat-yen">(= ¥' + avail + ')</div></div>'
-    + '<div class="pbc-stat pend"><div class="pbc-stat-label">' + stack3("Immatured points", "未成熟ポイント（利用待ち）", "Poin belum matang") + '</div>'
-      + '<div class="pbc-stat-num">' + pending + ' pt</div></div>';
+    + '<div class="pbc-stat pend"><div class="pbc-stat-label">' + stack3("Immatured points", "未成熟ポイント", "Poin belum matang") + '</div>'
+      + '<div class="pbc-stat-num">' + pending + ' pt</div>' + (pending > 0 && mt ? '<div class="pbc-stat-yen">' + stack3("Usable from " + mt.en, mt.jp + "ごろから使えます", "Bisa dipakai mulai " + mt.idn) + '</div>' : '') + '</div>';
   h += '</div>';
-  if (pending > 0 && mt){
-    h += '<p class="pbc-note">' + stack3("These pending points are usable from " + mt.en, "このポイントは" + mt.jp + "ごろから使えます", "Poin menunggu ini bisa dipakai mulai " + mt.idn) + '</p>';
-  }
   return h;
 }
-function renderCheckoutPoints(){
+  function renderCheckoutPoints(){
   var el = document.getElementById("checkoutPointsLine");
   if (!el) return;
   if (checkoutPoints && checkoutPointsPhone === phoneDigitsForLookup()){
