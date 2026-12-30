@@ -685,7 +685,8 @@ function adminPw(){ try { return localStorage.getItem(PW_KEY) || ""; } catch (e)
    reader does: a text/plain simple request (no CORS preflight), and
    fetch follows the script's redirect to the JSON answer. */
 function adminApiPost(obj, ms){
-  return fetchWithTimeout(ordersApiUrl(), {
+   var url = (obj && (obj.action === "admin_check" || obj.action === "admin_save")) ? "https://madina-supershop-admin.vercel.app/api/admin" : ordersApiUrl();
+  return fetchWithTimeout(url, {
     method: "POST",
     headers: { "Content-Type": "text/plain" },
     body: JSON.stringify(obj)
