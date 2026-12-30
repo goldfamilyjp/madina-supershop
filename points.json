@@ -19,6 +19,27 @@
           "note": "Bill ¥20,000 · Bill No. A4444"
         }
       ]
+    },
+    {
+      "hash": "1feef43c71ea6679c4d442a8778396695c87f1998cbeab603415900fbea5f6ee",
+      "entries": [
+        {
+          "type": "earn",
+          "points": 179,
+          "date": "2026-12-30",
+          "matures": "2027-01-30",
+          "billNo": "36893",
+          "note": "Bill 8978 yen · Bill No. 36893"
+        },
+        {
+          "type": "earn",
+          "points": 261,
+          "date": "2026-12-30",
+          "matures": "2027-01-30",
+          "billNo": "37549",
+          "note": "Bill 13088 yen · Bill No. 37549"
+        }
+      ]
     }
   ]
 }
