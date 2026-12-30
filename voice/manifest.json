@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-30",
  "voice": "avocado_v2:MAI_03 (Helio natural voice, pre-recorded clips)",
  "note": "All prices/FAQ facts from the LIVE shop data fetched 2026-12-10. If a price or FAQ answer changes, regenerate that clip.",
  "source": {
@@ -141,6 +141,230 @@
     "stock": null,
     "active": true,
     "id": "indomie-special-chicken"
+   },
+   "product-17": {
+    "name_en": "Sariraya Tempe 250g",
+    "price_yen": 370,
+    "size": "250g",
+    "stock": null,
+    "active": true,
+    "id": "sariraya-tempe-250g"
+   },
+   "product-18": {
+    "name_en": "Sariraya Tempe 700g",
+    "price_yen": 980,
+    "size": "700g",
+    "stock": null,
+    "active": true,
+    "id": "sariraya-tempe-700g"
+   },
+   "product-19": {
+    "name_en": "Sariraya Bakso Sapi 500g",
+    "price_yen": 1780,
+    "size": "500g",
+    "stock": null,
+    "active": true,
+    "id": "sariraya-bakso-sapi-500g"
+   },
+   "product-20": {
+    "name_en": "Sariraya Bakso Ayam 500g",
+    "price_yen": 1980,
+    "size": "500g",
+    "stock": null,
+    "active": true,
+    "id": "sariraya-bakso-ayam-500g"
+   },
+   "product-21": {
+    "name_en": "Sariraya Bakso Urat 500g",
+    "price_yen": 2280,
+    "size": "500g",
+    "stock": null,
+    "active": true,
+    "id": "sariraya-bakso-urat-500g"
+   },
+   "product-22": {
+    "name_en": "Kuah Bakso Sobaso 65g",
+    "price_yen": 298,
+    "size": "65g",
+    "stock": null,
+    "active": true,
+    "id": "kuah-bakso-sobaso-65g"
+   },
+   "product-23": {
+    "name_en": "Sariraya Keripik Tempe Pedas 200g",
+    "price_yen": 580,
+    "size": "200g",
+    "stock": null,
+    "active": true,
+    "id": "sariraya-keripik-tempe-pedas-200g"
+   },
+   "product-24": {
+    "name_en": "Sariraya Sambal Pecel 150g",
+    "price_yen": 648,
+    "size": "150g",
+    "stock": null,
+    "active": true,
+    "id": "sariraya-sambal-pecel-150g"
+   },
+   "product-25": {
+    "name_en": "Sariraya Sambal Merah 170g",
+    "price_yen": 548,
+    "size": "170g",
+    "stock": null,
+    "active": true,
+    "id": "sariraya-sambal-merah-170g"
+   },
+   "product-26": {
+    "name_en": "Rose Brand Tepung Ketan 500g",
+    "price_yen": 620,
+    "size": "500g",
+    "stock": null,
+    "active": true,
+    "id": "rose-brand-tepung-ketan-500g"
+   },
+   "product-27": {
+    "name_en": "Cabe Rawit Frozen 500g",
+    "price_yen": 980,
+    "size": "500g",
+    "stock": null,
+    "active": true,
+    "id": "cabe-rawit-frozen-500g"
+   },
+   "product-28": {
+    "name_en": "ABC Kecap Manis 600ml",
+    "price_yen": 698,
+    "size": "600ml",
+    "stock": null,
+    "active": true,
+    "id": "abc-kecap-manis-600ml"
+   },
+   "product-29": {
+    "name_en": "Bango Kecap Manis 540g",
+    "price_yen": 850,
+    "size": "540g",
+    "stock": null,
+    "active": true,
+    "id": "bango-kecap-manis-540g"
+   },
+   "product-30": {
+    "name_en": "Sambal ABC Extra Pedas 395g",
+    "price_yen": 498,
+    "size": "395g",
+    "stock": null,
+    "active": true,
+    "id": "sambal-abc-extra-pedas-395g"
+   },
+   "product-31": {
+    "name_en": "Kokita Sambal Ulek 250g",
+    "price_yen": 648,
+    "size": "250g",
+    "stock": null,
+    "active": true,
+    "id": "kokita-sambal-ulek-250g"
+   },
+   "product-32": {
+    "name_en": "Kara Coconut Milk 400g",
+    "price_yen": 449,
+    "size": "400g",
+    "stock": null,
+    "active": true,
+    "id": "kara-coconut-milk-400g"
+   },
+   "product-33": {
+    "name_en": "Bamboe Bumbu",
+    "price_yen": 158,
+    "size": "",
+    "stock": null,
+    "active": true,
+    "id": "bamboe-bumbu"
+   },
+   "product-34": {
+    "name_en": "Indofood Racik Rendang 60g",
+    "price_yen": 198,
+    "size": "60g",
+    "stock": null,
+    "active": true,
+    "id": "indofood-racik-rendang-60g"
+   },
+   "product-35": {
+    "name_en": "Bawang Goreng 100g",
+    "price_yen": 398,
+    "size": "100g",
+    "stock": null,
+    "active": true,
+    "id": "bawang-goreng-100g"
+   },
+   "product-36": {
+    "name_en": "Terasi Udang 90g",
+    "price_yen": 450,
+    "size": "90g",
+    "stock": null,
+    "active": true,
+    "id": "terasi-udang-90g"
+   },
+   "product-37": {
+    "name_en": "Gula Jawa 300g",
+    "price_yen": 580,
+    "size": "300g",
+    "stock": null,
+    "active": true,
+    "id": "gula-jawa-300g"
+   },
+   "product-38": {
+    "name_en": "Kerupuk Udang 400g",
+    "price_yen": 840,
+    "size": "400g",
+    "stock": null,
+    "active": true,
+    "id": "kerupuk-udang-400g"
+   },
+   "product-39": {
+    "name_en": "Daun Jeruk Frozen 20g",
+    "price_yen": 248,
+    "size": "20g",
+    "stock": null,
+    "active": true,
+    "id": "daun-jeruk-frozen-20g"
+   },
+   "product-40": {
+    "name_en": "Ambika Basmati Rozana 5kg",
+    "price_yen": 3598,
+    "size": "5kg",
+    "stock": null,
+    "active": true,
+    "id": "basmati-rice-5kg"
+   },
+   "product-41": {
+    "name_en": "Masoor Dal 1kg",
+    "price_yen": 359,
+    "size": "1kg",
+    "stock": null,
+    "active": true,
+    "id": "masoor-dal-1kg"
+   },
+   "product-42": {
+    "name_en": "Mustard Oil 500ml",
+    "price_yen": 598,
+    "size": "500ml",
+    "stock": null,
+    "active": true,
+    "id": "mustard-oil-500ml"
+   },
+   "product-43": {
+    "name_en": "Radhuni Masala",
+    "price_yen": 298,
+    "size": "",
+    "stock": null,
+    "active": true,
+    "id": "radhuni-masala"
+   },
+   "product-44": {
+    "name_en": "Chana Dal 1kg",
+    "price_yen": 380,
+    "size": "1kg",
+    "stock": null,
+    "active": true,
+    "id": "chana-dal-1kg"
    }
   },
   "coupon": {
@@ -671,6 +895,510 @@
    "bn": {
     "file": "product-16-bn.mp3",
     "text": "ইন্দোমি স্পেশাল চিকেন, দাম ১১৯ ইয়েন, ৭৫ গ্রাম।"
+   }
+  },
+  "product-17": {
+   "en": {
+    "file": "product-17-en.mp3",
+    "text": "Sariraya Tempe, 250 grams, is 370 yen."
+   },
+   "ja": {
+    "file": "product-17-ja.mp3",
+    "text": "サリラヤ テンペ、二百五十グラムは三百七十円です。"
+   },
+   "id": {
+    "file": "product-17-id.mp3",
+    "text": "Sariraya Tempe, 250 gram, harganya 370 yen."
+   },
+   "bn": {
+    "file": "product-17-bn.mp3",
+    "text": "সারিরায়া টেম্পে, দাম ৩৭০ ইয়েন, ২৫০ গ্রাম।"
+   }
+  },
+  "product-18": {
+   "en": {
+    "file": "product-18-en.mp3",
+    "text": "Sariraya Tempe, 700 grams, is 980 yen."
+   },
+   "ja": {
+    "file": "product-18-ja.mp3",
+    "text": "サリラヤ テンペ、七百グラムは九百八十円です。"
+   },
+   "id": {
+    "file": "product-18-id.mp3",
+    "text": "Sariraya Tempe, 700 gram, harganya 980 yen."
+   },
+   "bn": {
+    "file": "product-18-bn.mp3",
+    "text": "সারিরায়া টেম্পে, দাম ৯৮০ ইয়েন, ৭০০ গ্রাম।"
+   }
+  },
+  "product-19": {
+   "en": {
+    "file": "product-19-en.mp3",
+    "text": "Sariraya Bakso Sapi, 500 grams, is 1,780 yen."
+   },
+   "ja": {
+    "file": "product-19-ja.mp3",
+    "text": "サリラヤ バクソ サピ、五百グラムは千七百八十円です。"
+   },
+   "id": {
+    "file": "product-19-id.mp3",
+    "text": "Sariraya Bakso Sapi, 500 gram, harganya 1,780 yen."
+   },
+   "bn": {
+    "file": "product-19-bn.mp3",
+    "text": "সারিরায়া বাকসো সাপি, দাম ১,৭৮০ ইয়েন, ৫০০ গ্রাম।"
+   }
+  },
+  "product-20": {
+   "en": {
+    "file": "product-20-en.mp3",
+    "text": "Sariraya Bakso Ayam, 500 grams, is 1,980 yen."
+   },
+   "ja": {
+    "file": "product-20-ja.mp3",
+    "text": "サリラヤ バクソ アヤム、五百グラムは千九百八十円です。"
+   },
+   "id": {
+    "file": "product-20-id.mp3",
+    "text": "Sariraya Bakso Ayam, 500 gram, harganya 1,980 yen."
+   },
+   "bn": {
+    "file": "product-20-bn.mp3",
+    "text": "সারিরায়া বাকসো আয়াম, দাম ১,৯৮০ ইয়েন, ৫০০ গ্রাম।"
+   }
+  },
+  "product-21": {
+   "en": {
+    "file": "product-21-en.mp3",
+    "text": "Sariraya Bakso Urat, 500 grams, is 2,280 yen."
+   },
+   "ja": {
+    "file": "product-21-ja.mp3",
+    "text": "サリラヤ バクソ ウラット、五百グラムは二千二百八十円です。"
+   },
+   "id": {
+    "file": "product-21-id.mp3",
+    "text": "Sariraya Bakso Urat, 500 gram, harganya 2,280 yen."
+   },
+   "bn": {
+    "file": "product-21-bn.mp3",
+    "text": "সারিরায়া বাকসো উরাত, দাম ২,২৮০ ইয়েন, ৫০০ গ্রাম।"
+   }
+  },
+  "product-22": {
+   "en": {
+    "file": "product-22-en.mp3",
+    "text": "Kuah Bakso Sobaso, 65 grams, is 298 yen."
+   },
+   "ja": {
+    "file": "product-22-ja.mp3",
+    "text": "クア バクソ ソバソ、六十五グラムは二百九十八円です。"
+   },
+   "id": {
+    "file": "product-22-id.mp3",
+    "text": "Kuah Bakso Sobaso, 65 gram, harganya 298 yen."
+   },
+   "bn": {
+    "file": "product-22-bn.mp3",
+    "text": "কুয়াহ বাকসো সোবাসো, দাম ২৯৮ ইয়েন, ৬৫ গ্রাম।"
+   }
+  },
+  "product-23": {
+   "en": {
+    "file": "product-23-en.mp3",
+    "text": "Sariraya Keripik Tempe Pedas, 200 grams, is 580 yen."
+   },
+   "ja": {
+    "file": "product-23-ja.mp3",
+    "text": "サリラヤ クリピック テンペ ペダス、二百グラムは五百八十円です。"
+   },
+   "id": {
+    "file": "product-23-id.mp3",
+    "text": "Sariraya Keripik Tempe Pedas, 200 gram, harganya 580 yen."
+   },
+   "bn": {
+    "file": "product-23-bn.mp3",
+    "text": "সারিরায়া কেরিপিক টেম্পে পেদাস, দাম ৫৮০ ইয়েন, ২০০ গ্রাম।"
+   }
+  },
+  "product-24": {
+   "en": {
+    "file": "product-24-en.mp3",
+    "text": "Sariraya Sambal Pecel, 150 grams, is 648 yen."
+   },
+   "ja": {
+    "file": "product-24-ja.mp3",
+    "text": "サリラヤ サンバル ペチェル、百五十グラムは六百四十八円です。"
+   },
+   "id": {
+    "file": "product-24-id.mp3",
+    "text": "Sariraya Sambal Pecel, 150 gram, harganya 648 yen."
+   },
+   "bn": {
+    "file": "product-24-bn.mp3",
+    "text": "সারিরায়া সাম্বাল পেচেল, দাম ৬৪৮ ইয়েন, ১৫০ গ্রাম।"
+   }
+  },
+  "product-25": {
+   "en": {
+    "file": "product-25-en.mp3",
+    "text": "Sariraya Sambal Merah, 170 grams, is 548 yen."
+   },
+   "ja": {
+    "file": "product-25-ja.mp3",
+    "text": "サリラヤ サンバル メラ、百七十グラムは五百四十八円です。"
+   },
+   "id": {
+    "file": "product-25-id.mp3",
+    "text": "Sariraya Sambal Merah, 170 gram, harganya 548 yen."
+   },
+   "bn": {
+    "file": "product-25-bn.mp3",
+    "text": "সারিরায়া সাম্বাল মেরাহ, দাম ৫৪৮ ইয়েন, ১৭০ গ্রাম।"
+   }
+  },
+  "product-26": {
+   "en": {
+    "file": "product-26-en.mp3",
+    "text": "Rose Brand Tepung Ketan, 500 grams, is 620 yen."
+   },
+   "ja": {
+    "file": "product-26-ja.mp3",
+    "text": "ローズブランド テプン ケタン、五百グラムは六百二十円です。"
+   },
+   "id": {
+    "file": "product-26-id.mp3",
+    "text": "Rose Brand Tepung Ketan, 500 gram, harganya 620 yen."
+   },
+   "bn": {
+    "file": "product-26-bn.mp3",
+    "text": "রোজ ব্র্যান্ড টেপুং কেতান, দাম ৬২০ ইয়েন, ৫০০ গ্রাম।"
+   }
+  },
+  "product-27": {
+   "en": {
+    "file": "product-27-en.mp3",
+    "text": "Cabe Rawit Frozen, 500 grams, is 980 yen."
+   },
+   "ja": {
+    "file": "product-27-ja.mp3",
+    "text": "チャベ ラウィット フローズン、五百グラムは九百八十円です。"
+   },
+   "id": {
+    "file": "product-27-id.mp3",
+    "text": "Cabe Rawit Frozen, 500 gram, harganya 980 yen."
+   },
+   "bn": {
+    "file": "product-27-bn.mp3",
+    "text": "চাবে রাউইত ফ্রোজেন, দাম ৯৮০ ইয়েন, ৫০০ গ্রাম।"
+   }
+  },
+  "product-28": {
+   "en": {
+    "file": "product-28-en.mp3",
+    "text": "ABC Kecap Manis, 600 milliliters, is 698 yen."
+   },
+   "ja": {
+    "file": "product-28-ja.mp3",
+    "text": "エービーシー ケチャップ マニス、六百ミリリットルは六百九十八円です。"
+   },
+   "id": {
+    "file": "product-28-id.mp3",
+    "text": "ABC Kecap Manis, 600 mililiter, harganya 698 yen."
+   },
+   "bn": {
+    "file": "product-28-bn.mp3",
+    "text": "এবিসি কেচাপ মানিস, দাম ৬৯৮ ইয়েন, ৬০০ মিলিলিটার।"
+   }
+  },
+  "product-29": {
+   "en": {
+    "file": "product-29-en.mp3",
+    "text": "Bango Kecap Manis, 540 grams, is 850 yen."
+   },
+   "ja": {
+    "file": "product-29-ja.mp3",
+    "text": "バンゴ ケチャップ マニス、五百四十グラムは八百五十円です。"
+   },
+   "id": {
+    "file": "product-29-id.mp3",
+    "text": "Bango Kecap Manis, 540 gram, harganya 850 yen."
+   },
+   "bn": {
+    "file": "product-29-bn.mp3",
+    "text": "বাংগো কেচাপ মানিস, দাম ৮৫০ ইয়েন, ৫৪০ গ্রাম।"
+   }
+  },
+  "product-30": {
+   "en": {
+    "file": "product-30-en.mp3",
+    "text": "Sambal ABC Extra Pedas, 395 grams, is 498 yen."
+   },
+   "ja": {
+    "file": "product-30-ja.mp3",
+    "text": "サンバル エービーシー エクストラ ペダス、三百九十五グラムは四百九十八円です。"
+   },
+   "id": {
+    "file": "product-30-id.mp3",
+    "text": "Sambal ABC Extra Pedas, 395 gram, harganya 498 yen."
+   },
+   "bn": {
+    "file": "product-30-bn.mp3",
+    "text": "সাম্বাল এবিসি এক্সট্রা পেদাস, দাম ৪৯৮ ইয়েন, ৩৯৫ গ্রাম।"
+   }
+  },
+  "product-31": {
+   "en": {
+    "file": "product-31-en.mp3",
+    "text": "Kokita Sambal Ulek, 250 grams, is 648 yen."
+   },
+   "ja": {
+    "file": "product-31-ja.mp3",
+    "text": "コキタ サンバル ウレック、二百五十グラムは六百四十八円です。"
+   },
+   "id": {
+    "file": "product-31-id.mp3",
+    "text": "Kokita Sambal Ulek, 250 gram, harganya 648 yen."
+   },
+   "bn": {
+    "file": "product-31-bn.mp3",
+    "text": "কোকিতা সাম্বাল উলেক, দাম ৬৪৮ ইয়েন, ২৫০ গ্রাম।"
+   }
+  },
+  "product-32": {
+   "en": {
+    "file": "product-32-en.mp3",
+    "text": "Kara Coconut Milk, 400 grams, is 449 yen."
+   },
+   "ja": {
+    "file": "product-32-ja.mp3",
+    "text": "カラ ココナッツミルク、四百グラムは四百四十九円です。"
+   },
+   "id": {
+    "file": "product-32-id.mp3",
+    "text": "Kara Coconut Milk, 400 gram, harganya 449 yen."
+   },
+   "bn": {
+    "file": "product-32-bn.mp3",
+    "text": "কারা কোকোনাট মিল্ক, দাম ৪৪৯ ইয়েন, ৪০০ গ্রাম।"
+   }
+  },
+  "product-33": {
+   "en": {
+    "file": "product-33-en.mp3",
+    "text": "Bamboe Bumbu is 158 yen."
+   },
+   "ja": {
+    "file": "product-33-ja.mp3",
+    "text": "バンブー ブンブは百五十八円です。"
+   },
+   "id": {
+    "file": "product-33-id.mp3",
+    "text": "Bamboe Bumbu, harganya 158 yen."
+   },
+   "bn": {
+    "file": "product-33-bn.mp3",
+    "text": "বাম্বু বুম্বু, দাম ১৫৮ ইয়েন।"
+   }
+  },
+  "product-34": {
+   "en": {
+    "file": "product-34-en.mp3",
+    "text": "Indofood Racik Rendang, 60 grams, is 198 yen."
+   },
+   "ja": {
+    "file": "product-34-ja.mp3",
+    "text": "インドフード ラチック レンダン、六十グラムは百九十八円です。"
+   },
+   "id": {
+    "file": "product-34-id.mp3",
+    "text": "Indofood Racik Rendang, 60 gram, harganya 198 yen."
+   },
+   "bn": {
+    "file": "product-34-bn.mp3",
+    "text": "ইন্দোফুড রাচিক রেনদাং, দাম ১৯৮ ইয়েন, ৬০ গ্রাম।"
+   }
+  },
+  "product-35": {
+   "en": {
+    "file": "product-35-en.mp3",
+    "text": "Bawang Goreng, 100 grams, is 398 yen."
+   },
+   "ja": {
+    "file": "product-35-ja.mp3",
+    "text": "バワン ゴレン、百グラムは三百九十八円です。"
+   },
+   "id": {
+    "file": "product-35-id.mp3",
+    "text": "Bawang Goreng, 100 gram, harganya 398 yen."
+   },
+   "bn": {
+    "file": "product-35-bn.mp3",
+    "text": "বাওয়াং গোরেং, দাম ৩৯৮ ইয়েন, ১০০ গ্রাম।"
+   }
+  },
+  "product-36": {
+   "en": {
+    "file": "product-36-en.mp3",
+    "text": "Terasi Udang, 90 grams, is 450 yen."
+   },
+   "ja": {
+    "file": "product-36-ja.mp3",
+    "text": "トラシ ウダン、九十グラムは四百五十円です。"
+   },
+   "id": {
+    "file": "product-36-id.mp3",
+    "text": "Terasi Udang, 90 gram, harganya 450 yen."
+   },
+   "bn": {
+    "file": "product-36-bn.mp3",
+    "text": "তেরাসি উদাং, দাম ৪৫০ ইয়েন, ৯০ গ্রাম।"
+   }
+  },
+  "product-37": {
+   "en": {
+    "file": "product-37-en.mp3",
+    "text": "Gula Jawa, 300 grams, is 580 yen."
+   },
+   "ja": {
+    "file": "product-37-ja.mp3",
+    "text": "グラ ジャワ、三百グラムは五百八十円です。"
+   },
+   "id": {
+    "file": "product-37-id.mp3",
+    "text": "Gula Jawa, 300 gram, harganya 580 yen."
+   },
+   "bn": {
+    "file": "product-37-bn.mp3",
+    "text": "গুলা জাওয়া, দাম ৫৮০ ইয়েন, ৩০০ গ্রাম।"
+   }
+  },
+  "product-38": {
+   "en": {
+    "file": "product-38-en.mp3",
+    "text": "Kerupuk Udang, 400 grams, is 840 yen."
+   },
+   "ja": {
+    "file": "product-38-ja.mp3",
+    "text": "クルプック ウダン、四百グラムは八百四十円です。"
+   },
+   "id": {
+    "file": "product-38-id.mp3",
+    "text": "Kerupuk Udang, 400 gram, harganya 840 yen."
+   },
+   "bn": {
+    "file": "product-38-bn.mp3",
+    "text": "কেরুপুক উদাং, দাম ৮৪০ ইয়েন, ৪০০ গ্রাম।"
+   }
+  },
+  "product-39": {
+   "en": {
+    "file": "product-39-en.mp3",
+    "text": "Daun Jeruk Frozen, 20 grams, is 248 yen."
+   },
+   "ja": {
+    "file": "product-39-ja.mp3",
+    "text": "ダウン ジェルック フローズン、二十グラムは二百四十八円です。"
+   },
+   "id": {
+    "file": "product-39-id.mp3",
+    "text": "Daun Jeruk Frozen, 20 gram, harganya 248 yen."
+   },
+   "bn": {
+    "file": "product-39-bn.mp3",
+    "text": "দাউন জেরুক ফ্রোজেন, দাম ২৪৮ ইয়েন, ২০ গ্রাম।"
+   }
+  },
+  "product-40": {
+   "en": {
+    "file": "product-40-en.mp3",
+    "text": "Ambika Basmati Rozana, 5 kilograms, is 3,598 yen."
+   },
+   "ja": {
+    "file": "product-40-ja.mp3",
+    "text": "アンビカ バスマティ ロザナ、五キログラムは三千五百九十八円です。"
+   },
+   "id": {
+    "file": "product-40-id.mp3",
+    "text": "Ambika Basmati Rozana, 5 kilogram, harganya 3,598 yen."
+   },
+   "bn": {
+    "file": "product-40-bn.mp3",
+    "text": "আম্বিকা বাসমতি রোজানা, দাম ৩,৫৯৮ ইয়েন, ৫ কেজি।"
+   }
+  },
+  "product-41": {
+   "en": {
+    "file": "product-41-en.mp3",
+    "text": "Masoor Dal, 1 kilogram, is 359 yen."
+   },
+   "ja": {
+    "file": "product-41-ja.mp3",
+    "text": "マスール ダル、一キログラムは三百五十九円です。"
+   },
+   "id": {
+    "file": "product-41-id.mp3",
+    "text": "Masoor Dal, 1 kilogram, harganya 359 yen."
+   },
+   "bn": {
+    "file": "product-41-bn.mp3",
+    "text": "মসুর ডাল, দাম ৩৫৯ ইয়েন, ১ কেজি।"
+   }
+  },
+  "product-42": {
+   "en": {
+    "file": "product-42-en.mp3",
+    "text": "Mustard Oil, 500 milliliters, is 598 yen."
+   },
+   "ja": {
+    "file": "product-42-ja.mp3",
+    "text": "マスタードオイル、五百ミリリットルは五百九十八円です。"
+   },
+   "id": {
+    "file": "product-42-id.mp3",
+    "text": "Mustard Oil, 500 mililiter, harganya 598 yen."
+   },
+   "bn": {
+    "file": "product-42-bn.mp3",
+    "text": "সরিষার তেল, দাম ৫৯৮ ইয়েন, ৫০০ মিলিলিটার।"
+   }
+  },
+  "product-43": {
+   "en": {
+    "file": "product-43-en.mp3",
+    "text": "Radhuni Masala is 298 yen."
+   },
+   "ja": {
+    "file": "product-43-ja.mp3",
+    "text": "ラドゥニ マサラは二百九十八円です。"
+   },
+   "id": {
+    "file": "product-43-id.mp3",
+    "text": "Radhuni Masala, harganya 298 yen."
+   },
+   "bn": {
+    "file": "product-43-bn.mp3",
+    "text": "রাঁধুনি মসলা, দাম ২৯৮ ইয়েন।"
+   }
+  },
+  "product-44": {
+   "en": {
+    "file": "product-44-en.mp3",
+    "text": "Chana Dal, 1 kilogram, is 380 yen."
+   },
+   "ja": {
+    "file": "product-44-ja.mp3",
+    "text": "チャナ ダル、一キログラムは三百八十円です。"
+   },
+   "id": {
+    "file": "product-44-id.mp3",
+    "text": "Chana Dal, 1 kilogram, harganya 380 yen."
+   },
+   "bn": {
+    "file": "product-44-bn.mp3",
+    "text": "চানা ডাল, দাম ৩৮০ ইয়েন, ১ কেজি।"
    }
   }
  }
