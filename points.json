@@ -46,6 +46,14 @@
           "matures": "2027-01-30",
           "billNo": "37549",
           "note": "Bill 13088 yen · Bill No. 37549"
+        },
+        {
+          "type": "earn",
+          "points": 41,
+          "date": "2026-12-30",
+          "matures": "2027-01-30",
+          "billNo": "37822",
+          "note": "Bill ¥2,090 · Bill No. 37822"
         }
       ]
     }
