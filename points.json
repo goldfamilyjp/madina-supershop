@@ -17,6 +17,14 @@
           "matures": "2026-12-30",
           "billNo": "A4444",
           "note": "Bill ¥20,000 · Bill No. A4444"
+        },
+        {
+          "type": "earn",
+          "points": 240,
+          "date": "2026-12-30",
+          "matures": "2027-01-30",
+          "billNo": "Aa",
+          "note": "Bill ¥12,000 · Bill No. Aa"
         }
       ]
     },
