@@ -8,7 +8,8 @@
           "points": 20,
           "date": "2026-11-22",
           "matures": "2026-12-22",
-          "note": "Order ¥2,000"
+          "note": "Order ¥2,000",
+          "cancelled": true
         },
         {
           "type": "earn",
